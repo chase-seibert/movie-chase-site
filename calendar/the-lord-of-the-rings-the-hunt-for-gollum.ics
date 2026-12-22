@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Movie Chase//Movie Release Reminder//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:the-lord-of-the-rings-the-hunt-for-gollum@movie-chase
+DTSTAMP:20261222T182611Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:The Lord of the Rings: The Hunt for Gollum in theaters
+DESCRIPTION:Created by https://chase-seibert.github.io/movie-chase-site/
+URL:https://chase-seibert.github.io/movie-chase-site/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:PT9H
+ACTION:DISPLAY
+DESCRIPTION:The Lord of the Rings: The Hunt for Gollum in theaters
+END:VALARM
+END:VEVENT
+END:VCALENDAR
