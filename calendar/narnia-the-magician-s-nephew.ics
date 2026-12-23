@@ -4,7 +4,7 @@ PRODID:-//Movie Chase//Movie Release Reminder//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:narnia-the-magician-s-nephew@movie-chase
-DTSTAMP:20261222T182611Z
+DTSTAMP:20261223T233436Z
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Narnia: The Magician's Nephew in theaters

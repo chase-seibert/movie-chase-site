@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Movie Chase//Movie Release Reminder//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:slayground@movie-chase
+DTSTAMP:20261223T233436Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:Slayground in theaters
+DESCRIPTION:Created by https://chase-seibert.github.io/movie-chase-site/
+URL:https://chase-seibert.github.io/movie-chase-site/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:PT9H
+ACTION:DISPLAY
+DESCRIPTION:Slayground in theaters
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -4,7 +4,7 @@ PRODID:-//Movie Chase//Movie Release Reminder//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:children-of-blood-and-bone@movie-chase
-DTSTAMP:20261222T182611Z
+DTSTAMP:20261223T233436Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Children of Blood and Bone in theaters

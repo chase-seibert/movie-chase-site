@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Movie Chase//Movie Release Reminder//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:the-exorcist-martyrs@movie-chase
+DTSTAMP:20261223T233436Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:The Exorcist: Martyrs in theaters
+DESCRIPTION:Created by https://chase-seibert.github.io/movie-chase-site/
+URL:https://chase-seibert.github.io/movie-chase-site/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:PT9H
+ACTION:DISPLAY
+DESCRIPTION:The Exorcist: Martyrs in theaters
+END:VALARM
+END:VEVENT
+END:VCALENDAR

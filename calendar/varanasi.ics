@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Movie Chase//Movie Release Reminder//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:varanasi@movie-chase
+DTSTAMP:20261223T233436Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:Vāranāsi in theaters
+DESCRIPTION:Created by https://chase-seibert.github.io/movie-chase-site/
+URL:https://chase-seibert.github.io/movie-chase-site/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:PT9H
+ACTION:DISPLAY
+DESCRIPTION:Vāranāsi in theaters
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Movie Chase//Movie Release Reminder//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:artificial@movie-chase
+DTSTAMP:20261223T233436Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Artificial in theaters
+DESCRIPTION:Created by https://chase-seibert.github.io/movie-chase-site/
+URL:https://chase-seibert.github.io/movie-chase-site/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+TRIGGER:PT9H
+ACTION:DISPLAY
+DESCRIPTION:Artificial in theaters
+END:VALARM
+END:VEVENT
+END:VCALENDAR
