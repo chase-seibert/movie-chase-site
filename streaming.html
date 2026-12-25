@@ -91,11 +91,6 @@ footer { display: grid; gap: 4px; margin-top: 20px; line-height: 1.45; }
 .home-window h2 { font-size: 1.2rem; }
 .home-tier { margin-top: 16px; }
 .home-tier h3 { margin: 0 0 8px; font-size: .92rem; color: var(--accent); }
-.home-movie { padding: 10px; }
-.home-movie .movie-info { grid-template-columns: minmax(0, 1fr); }
-.home-movie .movie-info:has(.poster) { grid-template-columns: 40px minmax(0, 1fr); }
-.home-movie .movie-info:hover strong { color: inherit; }
-.home-movie .release-date { overflow-wrap: anywhere; }
 .home-sources { max-width: 65ch; }
 
 dialog { width: min(470px, calc(100% - 24px)); max-height: calc(100% - 32px); overflow: auto; padding: 0; border: 1px solid #6e5542; border-radius: 13px; background: var(--surface); color: var(--text); }
@@ -129,147 +124,656 @@ dialog::backdrop { background: #080706b8; }
 </style>
 </head>
 <body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="film" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4m-11-6 4 3-4 3z"/>
+    </symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.1 4.1"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24">
+      <path d="M4 6h5m4 0h7M4 12h11m4 0h1M4 18h2m4 0h10"/>
+      <circle cx="11" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>
+    </symbol>
+    <symbol id="thumb" viewBox="0 0 24 24"><path d="M7 10v10H3V10zm0 0 4-7a3 3 0 0 1 2 3l-.5 3H19a2 2 0 0 1 2 2.5l-1.6 6.8a2.2 2.2 0 0 1-2.2 1.7H7"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="2"/>
+      <path d="M16 3v4M8 3v4m-5 3h18m-12 6h6m-3-3v6"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+  </svg>
+
   <main class="page">
     <header class="masthead">
-      <h1>Movie Chase</h1>
+      <div class="masthead-row">
+        <h1><svg aria-hidden="true"><use href="#film"/></svg> Movie Chase</h1>
+        <div class="toolbar">
+          <button class="button" id="search-toggle" type="button" aria-label="Search movies" aria-expanded="false" aria-controls="movie-search" hidden>
+            <svg aria-hidden="true"><use href="#search-icon"/></svg>
+            <span aria-hidden="true" hidden>×</span>
+          </button>
+          <button class="button" id="calendar-settings" type="button" aria-label="Calendar settings" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="#settings"/></svg>
+          </button>
+        </div>
+      </div>
     </header>
+
     <nav class="release-nav" aria-label="Releases">
-      <a href="index.html">Current</a>
-      <a href="upcoming.html">Upcoming</a>
+      <a href="index.html" data-nav="current">Current</a>
+      <a href="upcoming.html" data-nav="upcoming">Upcoming</a>
       <a href="streaming.html" aria-current="page">At home</a>
     </nav>
+    <p class="release-intro" hidden>Watching previews at the theater? Set a reminder for the movies you want to see.</p>
 
-    <h2 id="release-title">Streaming &amp; rentals</h2>
-    <p class="release-intro">Up to 20 picks for U.S. viewers.</p>
-    <nav class="home-jump" aria-label="At-home sections"><a class="button" href="#new-standard">Lower-priced rentals</a><a class="button" href="#soon">Coming soon</a></nav>
-    <section class="home-window" aria-labelledby="new"><h2 id="new">New to watch</h2><section class="home-tier" aria-labelledby="new-premium"><h3 id="new-premium">Full-cost rentals · $19.99+</h3><ul class="movies" role="list"><li class="movie home-movie">
-      <div class="movie-info"><div><strong>I Play Rocky</strong>
-        <span class="release-date">$19.99 rental · Apple TV Store</span>
-        <time class="release-date" datetime="2026-11-20">Nov 20, 2026</time>
-      </div></div>
-      <a class="button" href="https://tv.apple.com/us/movie/i-play-rocky/umc.cmc.1dh4ec9fzf2c4eny88xwhq29i" aria-label="Rent · I Play Rocky">Rent</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>You Can See Everything</strong>
-        <span class="release-date">$19.99 rental · Apple TV Store</span>
-        <time class="release-date" datetime="2026-11-24">Nov 24, 2026</time>
-      </div></div>
-      <a class="button" href="https://tv.apple.com/us/movie/you-can-see-everything/umc.cmc.53krxiwz0dcf0t35gbnonzs0f" aria-label="Rent · You Can See Everything">Rent</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>Club Kid</strong>
-        <span class="release-date">$19.99 rental · Apple TV Store</span>
-        <time class="release-date" datetime="2026-12-22">Dec 22, 2026</time>
-      </div></div>
-      <a class="button" href="https://tv.apple.com/us/movie/club-kid/umc.cmc.1xds7jsewkxdwqrhmxvjy2yu6" aria-label="Rent · Club Kid">Rent</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>Wildwood</strong>
-        <span class="release-date">$19.99 rental · Apple TV Store</span>
-        <time class="release-date" datetime="2026-12-08">Dec 8, 2026</time>
-      </div></div>
-      <a class="button" href="https://tv.apple.com/us/movie/wildwood/umc.cmc.5bjftusuenktvslrkplp07th8" aria-label="Rent · Wildwood">Rent</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>Paper Tiger</strong>
-        <span class="release-date">$19.99 rental · Apple TV Store</span>
-        <time class="release-date" datetime="2026-12-15">Dec 15, 2026</time>
-      </div></div>
-      <a class="button" href="https://tv.apple.com/us/movie/paper-tiger/umc.cmc.49r2vdp734ishzcej303cao8y" aria-label="Rent · Paper Tiger">Rent</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>The Cat in the Hat</strong>
-        <span class="release-date">$19.99 rental · Apple TV Store</span>
-        <time class="release-date" datetime="2026-12-22">Dec 22, 2026</time>
-      </div></div>
-      <a class="button" href="https://tv.apple.com/us/movie/the-cat-in-the-hat/umc.cmc.4ivn5ix0n32h6xrvf4d53miqh" aria-label="Rent · The Cat in the Hat">Rent</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>Clayface</strong>
-        <span class="release-date">$19.99 rental · Apple TV Store</span>
-        <time class="release-date" datetime="2026-12-08">Dec 8, 2026</time>
-      </div></div>
-      <a class="button" href="https://tv.apple.com/us/movie/clayface/umc.cmc.56mz6mpp2rr4knrdvkv2xinxh" aria-label="Rent · Clayface">Rent</a>
-    </li></ul></section><section class="home-tier" aria-labelledby="new-standard"><h3 id="new-standard">Lower-priced rentals</h3><ul class="movies" role="list"><li class="movie home-movie">
-      <div class="movie-info"><div><strong>Street Fighter</strong>
-        <span class="release-date">$9.99 rental · Apple TV Store</span>
-        <time class="release-date" datetime="2026-12-01">Dec 1, 2026</time>
-      </div></div>
-      <a class="button" href="https://tv.apple.com/us/movie/street-fighter/umc.cmc.1mx1nsqamnhcjrce76sv5bma6" aria-label="Rent · Street Fighter">Rent</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>Wicker</strong>
-        <span class="release-date">$9.99 rental · Apple TV Store</span>
-        <time class="release-date" datetime="2026-11-24">Nov 24, 2026</time>
-      </div></div>
-      <a class="button" href="https://tv.apple.com/us/movie/wicker/umc.cmc.g0wi9a0mt2g3k77wcihnduel" aria-label="Rent · Wicker">Rent</a>
-    </li></ul></section><section class="home-tier" aria-labelledby="new-stream"><h3 id="new-stream">Streaming</h3><ul class="movies" role="list"><li class="movie home-movie">
-      <div class="movie-info"><div><strong>The Further Mis-Adventures of Cliff Booth</strong>
-        <span class="release-date">Stream on Netflix</span>
-        <time class="release-date" datetime="2026-12-23">Dec 23, 2026</time>
-      </div></div>
-      <a class="button" href="https://www.netflix.com/title/82054606" aria-label="Stream · The Further Mis-Adventures of Cliff Booth">Stream</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>Heart of the Beast</strong>
-        <span class="release-date">Stream on Paramount+</span>
-        <time class="release-date" datetime="2026-12-24">Dec 24, 2026</time>
-      </div></div>
-      <a class="button" href="https://www.paramountplus.com/movies/video/ALVE01M5FZ8JBXENYB77WHG8KT107F/" aria-label="Stream · Heart of the Beast">Stream</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>Ray Gunn</strong>
-        <span class="release-date">Stream on Netflix</span>
-        <time class="release-date" datetime="2026-12-18">Dec 18, 2026</time>
-      </div></div>
-      <a class="button" href="https://www.netflix.com/title/81756797" aria-label="Stream · Ray Gunn">Stream</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>Spa Weekend</strong>
-        <span class="release-date">Stream on Peacock</span>
-        <time class="release-date" datetime="2026-12-25">Dec 25, 2026</time>
-      </div></div>
-      <a class="button" href="https://www.peacocktv.com/watch-online/movies/spa-weekend/c4c5dca8-abcd-3121-96b0-ec6443f72fbe" aria-label="Stream · Spa Weekend">Stream</a>
-    </li></ul></section></section>
-<section class="home-window" aria-labelledby="soon"><h2 id="soon">Coming soon</h2><section class="home-tier" aria-labelledby="soon-premium"><h3 id="soon-premium">Full-cost rentals · $19.99+</h3><p class="release-date">No verified titles in this update.</p></section><section class="home-tier" aria-labelledby="soon-standard"><h3 id="soon-standard">Lower-priced rentals</h3><p class="release-date">No verified titles in this update.</p></section><section class="home-tier" aria-labelledby="soon-stream"><h3 id="soon-stream">Streaming</h3><ul class="movies" role="list"><li class="movie home-movie">
-      <div class="movie-info"><span class="poster"><img src="https://image.tmdb.org/t/p/w154/1ra8PqdnBCdYC2Cq5thIDaXJl2a.jpg" alt="" loading="lazy" decoding="async"></span><div><strong>The Take</strong>
-        <span class="release-date">Stream on Netflix</span>
-        <time class="release-date" datetime="2027-01-15">Jan 15, 2027</time>
-      </div></div>
-      <a class="button" href="https://www.netflix.com/tudum/articles/the-take-release-date-cast-news" aria-label="Details · The Take">Details</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>Ink</strong>
-        <span class="release-date">Stream on Netflix</span>
-        <time class="release-date" datetime="2027-01-08">Jan 8, 2027</time>
-      </div></div>
-      <a class="button" href="https://www.whats-on-netflix.com/coming-soon/whats-coming-to-netflix-in-january-2027/" aria-label="Details · Ink">Details</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><div><strong>Primetime</strong>
-        <span class="release-date">Stream on HBO Max</span>
-        <time class="release-date" datetime="2027-01-29">Jan 29, 2027</time>
-      </div></div>
-      <a class="button" href="https://comicbook.com/movies/news/every-movie-and-tv-show-coming-to-hbo-max-in-january-2027/" aria-label="Details · Primetime">Details</a>
-    </li></ul></section><section class="home-tier" aria-labelledby="soon-unpriced"><h3 id="soon-unpriced">Rentals with prices TBA</h3><ul class="movies" role="list"><li class="movie home-movie">
-      <div class="movie-info"><div><strong>Digger</strong>
-        <span class="release-date">Prime Video · Rental price TBA</span>
-        <time class="release-date" datetime="2026-12-29">Dec 29, 2026</time>
-      </div></div>
-      <a class="button" href="https://outondigital.com/movie/digger-2026/" aria-label="Details · Digger">Details</a>
-    </li>
-<li class="movie home-movie">
-      <div class="movie-info"><span class="poster"><img src="https://image.tmdb.org/t/p/w154/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg" alt="" loading="lazy" decoding="async"></span><div><strong>Focker In-Law</strong>
-        <span class="release-date">Digital stores · Rental price TBA</span>
-        <time class="release-date" datetime="2026-12-29">Dec 29, 2026</time>
-      </div></div>
-      <a class="button" href="https://outondigital.com/movie/focker-in-law-2026/" aria-label="Details · Focker In-Law">Details</a>
-    </li></ul></section></section>
+    <label class="search" id="movie-search" hidden>
+      <svg aria-hidden="true"><use href="#search-icon"/></svg>
+      <span class="sr-only">Search by movie title</span>
+      <input id="query" type="search" placeholder="Search by movie title" autocomplete="off" spellcheck="false">
+    </label>
+
+    <div id="results">
+      <h2 id="release-title">Streaming &amp; rentals</h2><p class="release-intro">Up to 20 picks for U.S. viewers.</p><nav class="home-jump" aria-label="At-home sections"><a class="button" href="#new-standard">Lower-priced rentals</a><a class="button" href="#soon">Coming soon</a></nav><section class="home-window" aria-labelledby="new"><h2 id="new">New to watch</h2><section class="home-tier" aria-labelledby="new-premium"><h3 id="new-premium">Full-cost rentals · $19.99+</h3><ol class="movies" role="list">
+        <li class="movie" id="i-play-rocky" value="2" data-feed-order="1" data-release-date="2026-11-20"
+            data-title="I Play Rocky" data-description="An unknown Sylvester Stallone writes a boxing drama and puts the project on the line by insisting that he play Rocky himself."
+            data-trailer="" data-date="Nov 20, 2026"
+            data-offer="$19.99 rental · Apple TV Store" data-watch="https://tv.apple.com/us/movie/i-play-rocky/umc.cmc.1dh4ec9fzf2c4eny88xwhq29i" data-watch-label="Rent"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/8e/6a/6c/8e6a6c8f-0233-0351-72d0-d29f6086cbae/2000x3000_IPlayRocky.jpg/154x231.jpg" alt="" loading="eager" decoding="async"><span class="rank">2</span></span>
+            <span><strong>I Play Rocky</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Nov 20, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for I Play Rocky, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="you-can-see-everything" value="3" data-feed-order="2" data-release-date="2026-11-24"
+            data-title="You Can See Everything" data-description="As Elizabeth Holmes prepares for prison, she brings filmmakers Nathan Fielder and Lance Oppenheim into her home. Their documentary follows what happens when a subject invites the cameras in but wants to control the story."
+            data-trailer="" data-date="Nov 24, 2026"
+            data-offer="$19.99 rental · Apple TV Store" data-watch="https://tv.apple.com/us/movie/you-can-see-everything/umc.cmc.53krxiwz0dcf0t35gbnonzs0f" data-watch-label="Rent"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/29/20/09/29200956-5d33-cef5-ad02-8e290100f4e9/A24-YouCanSeeEverything-Transactional-Movies-Cover.jpg/154x231.jpg" alt="" loading="lazy" decoding="async"><span class="rank">3</span></span>
+            <span><strong>You Can See Everything</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Nov 24, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for You Can See Everything, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="club-kid" value="6" data-feed-order="5" data-release-date="2026-12-22"
+            data-title="Club Kid" data-description="A New York nightlife promoter finds out he has a ten-year-old son. His routine of late nights and parties gives way to the demands of being a parent."
+            data-trailer="" data-date="Dec 22, 2026"
+            data-offer="$19.99 rental · Apple TV Store" data-watch="https://tv.apple.com/us/movie/club-kid/umc.cmc.1xds7jsewkxdwqrhmxvjy2yu6" data-watch-label="Rent"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/f4/b5/bf/f4b5bf4c-3f25-0c53-c233-c2333ff32451/A24-ClubKid-Transactional-Movies-Cover.png/154x231.jpg" alt="" loading="lazy" decoding="async"><span class="rank">6</span></span>
+            <span><strong>Club Kid</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Dec 22, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Club Kid, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="wildwood" value="9" data-feed-order="8" data-release-date="2026-12-08"
+            data-title="Wildwood" data-description="When crows snatch her baby brother, Prue and her classmate Curtis follow them into an enchanted forest outside Portland and stumble into a conflict over its future."
+            data-trailer="" data-date="Dec 8, 2026"
+            data-offer="$19.99 rental · Apple TV Store" data-watch="https://tv.apple.com/us/movie/wildwood/umc.cmc.5bjftusuenktvslrkplp07th8" data-watch-label="Rent"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/55/09/54/55095453-24d1-d810-aa82-9ab84cd058a7/Wildwood_iTunes_BoxArt_2000x3000.jpg/154x231.jpg" alt="" loading="lazy" decoding="async"><span class="rank">9</span></span>
+            <span><strong>Wildwood</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Dec 8, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Wildwood, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="paper-tiger" value="12" data-feed-order="11" data-release-date="2026-12-15"
+            data-title="Paper Tiger" data-description="A business deal draws two brothers into the orbit of the Russian mob in 1980s New York, putting one brother’s family in danger after he witnesses something at the docks."
+            data-trailer="" data-date="Dec 15, 2026"
+            data-offer="$19.99 rental · Apple TV Store" data-watch="https://tv.apple.com/us/movie/paper-tiger/umc.cmc.49r2vdp734ishzcej303cao8y" data-watch-label="Rent"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/4d/be/d1/4dbed151-1dec-9d03-11bd-d08142b038b5/Paper_Tiger_Apple_2000x3000_Keyart.png/154x231.jpg" alt="" loading="lazy" decoding="async"><span class="rank">12</span></span>
+            <span><strong>Paper Tiger</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Dec 15, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Paper Tiger, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="the-cat-in-the-hat" value="13" data-feed-order="12" data-release-date="2026-12-22"
+            data-title="The Cat in the Hat" data-description="Two siblings are struggling to settle into a new town. A troublemaking cat with a magical hat is given one last assignment to cheer them up."
+            data-trailer="" data-date="Dec 22, 2026"
+            data-offer="$19.99 rental · Apple TV Store" data-watch="https://tv.apple.com/us/movie/the-cat-in-the-hat/umc.cmc.4ivn5ix0n32h6xrvf4d53miqh" data-watch-label="Rent"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/d9/4f/82/d94f82d3-482f-ccef-89e9-2c577d3efd4a/CatintheHat_2026_PREM_V_KA_TT_2000x3000_300dpi_EN.jpg/154x231.jpg" alt="" loading="lazy" decoding="async"><span class="rank">13</span></span>
+            <span><strong>The Cat in the Hat</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Dec 22, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Cat in the Hat, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="clayface" value="14" data-feed-order="13" data-release-date="2026-12-08"
+            data-title="Clayface" data-description="After an attack leaves actor Matt Hagen disfigured, he tries an experimental treatment to recover his old life. The results come with disturbing changes he cannot control."
+            data-trailer="" data-date="Dec 8, 2026"
+            data-offer="$19.99 rental · Apple TV Store" data-watch="https://tv.apple.com/us/movie/clayface/umc.cmc.56mz6mpp2rr4knrdvkv2xinxh" data-watch-label="Rent"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/61/80/60/6180607b-8c74-3c21-3dee-6cd9b9e7be90/Clayface_STD_PREM_V_KA_TT_2000x3000_300dpi_EN.jpg/154x231.jpg" alt="" loading="lazy" decoding="async"><span class="rank">14</span></span>
+            <span><strong>Clayface</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Dec 8, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Clayface, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li></ol></section><section class="home-tier" aria-labelledby="new-standard"><h3 id="new-standard">Lower-priced rentals</h3><ol class="movies" role="list">
+        <li class="movie" id="street-fighter" value="8" data-feed-order="7" data-release-date="2026-12-01"
+            data-title="Street Fighter" data-description="Chun-Li brings estranged fighters Ryu and Ken back together for a tournament in 1993. As the matches unfold, they uncover a conspiracy that puts more than the title at stake."
+            data-trailer="" data-date="Dec 1, 2026"
+            data-offer="$9.99 rental · Apple TV Store" data-watch="https://tv.apple.com/us/movie/street-fighter/umc.cmc.1mx1nsqamnhcjrce76sv5bma6" data-watch-label="Rent"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/fc/d1/e3/fcd1e3b5-3f90-fa34-6e39-1a71b5c96ba8/Street_Fighter_EN_2000x3000.png/154x231.jpg" alt="" loading="lazy" decoding="async"><span class="rank">8</span></span>
+            <span><strong>Street Fighter</strong><span class="release-date">$9.99 rental · Apple TV Store</span><span class="release-date">Dec 1, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Street Fighter, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="wicker" value="16" data-feed-order="15" data-release-date="2026-11-24"
+            data-title="Wicker" data-description="An ostracized woman in a small village commissions a husband made of wicker. Their unexpected romance unsettles a community with rigid ideas about marriage."
+            data-trailer="" data-date="Nov 24, 2026"
+            data-offer="$9.99 rental · Apple TV Store" data-watch="https://tv.apple.com/us/movie/wicker/umc.cmc.g0wi9a0mt2g3k77wcihnduel" data-watch-label="Rent"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/0c/2c/22/0c2c2234-caef-ebc2-6a3a-5b6de46530b0/Wicker_MGM_Poster_2000x3000.jpg/154x231.jpg" alt="" loading="lazy" decoding="async"><span class="rank">16</span></span>
+            <span><strong>Wicker</strong><span class="release-date">$9.99 rental · Apple TV Store</span><span class="release-date">Nov 24, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Wicker, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li></ol></section><section class="home-tier" aria-labelledby="new-stream"><h3 id="new-stream">Streaming</h3><ol class="movies" role="list">
+        <li class="movie" id="the-further-mis-adventures-of-cliff-booth" value="1" data-feed-order="0" data-release-date="2026-12-23"
+            data-title="The Further Mis-Adventures of Cliff Booth" data-description="Cliff Booth has traded stunt work for freelance jobs as a Hollywood fixer. A call from a talent agent sends him into the orbit of a TV star and a pair of dangerous brothers in 1977 Los Angeles."
+            data-trailer="" data-date="Dec 23, 2026"
+            data-offer="Stream on Netflix" data-watch="https://www.netflix.com/title/82054606" data-watch-label="Stream"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/356577653/s166/the-adventures-of-cliff-booth.jpg" alt="" loading="eager" decoding="async"><span class="rank">1</span></span>
+            <span><strong>The Further Mis-Adventures of Cliff Booth</strong><span class="release-date">Stream on Netflix</span><span class="release-date">Dec 23, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Further Mis-Adventures of Cliff Booth, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="heart-of-the-beast" value="7" data-feed-order="6" data-release-date="2026-12-24"
+            data-title="Heart of the Beast" data-description="A crash strands a former Special Forces soldier and his dog, Odin, in Alaska. The pair must get through the wilderness together."
+            data-trailer="" data-date="Dec 24, 2026"
+            data-offer="Stream on Paramount+" data-watch="https://www.paramountplus.com/movies/video/ALVE01M5FZ8JBXENYB77WHG8KT107F/" data-watch-label="Stream"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/346361087/s166/heart-of-the-beast.jpg" alt="" loading="lazy" decoding="async"><span class="rank">7</span></span>
+            <span><strong>Heart of the Beast</strong><span class="release-date">Stream on Paramount+</span><span class="release-date">Dec 24, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Heart of the Beast, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="ray-gunn" value="10" data-feed-order="9" data-release-date="2026-12-18"
+            data-title="Ray Gunn" data-description="In a retro-futurist metropolis, private detective Raymond Gunn follows a murder case into a world of alien intrigue and celebrity, with star Venus Nova at its center."
+            data-trailer="" data-date="Dec 18, 2026"
+            data-offer="Stream on Netflix" data-watch="https://www.netflix.com/title/81756797" data-watch-label="Stream"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/345465159/s166/ray-gunn.jpg" alt="" loading="lazy" decoding="async"><span class="rank">10</span></span>
+            <span><strong>Ray Gunn</strong><span class="release-date">Stream on Netflix</span><span class="release-date">Dec 18, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Ray Gunn, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="spa-weekend" value="15" data-feed-order="14" data-release-date="2026-12-25"
+            data-title="Spa Weekend" data-description="Old friends reunite at a luxury spa for a quiet break. The weekend turns into a comedy of bad decisions as their getaway unravels."
+            data-trailer="" data-date="Dec 25, 2026"
+            data-offer="Stream on Peacock" data-watch="https://www.peacocktv.com/watch-online/movies/spa-weekend/c4c5dca8-abcd-3121-96b0-ec6443f72fbe" data-watch-label="Stream"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/345870288/s166/spa-weekend.jpg" alt="" loading="lazy" decoding="async"><span class="rank">15</span></span>
+            <span><strong>Spa Weekend</strong><span class="release-date">Stream on Peacock</span><span class="release-date">Dec 25, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Spa Weekend, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li></ol></section></section>
+<section class="home-window" aria-labelledby="soon"><h2 id="soon">Coming soon</h2><section class="home-tier" aria-labelledby="soon-premium"><h3 id="soon-premium">Full-cost rentals · $19.99+</h3><p class="release-date">No verified titles in this update.</p></section><section class="home-tier" aria-labelledby="soon-standard"><h3 id="soon-standard">Lower-priced rentals</h3><p class="release-date">No verified titles in this update.</p></section><section class="home-tier" aria-labelledby="soon-stream"><h3 id="soon-stream">Streaming</h3><ol class="movies" role="list">
+        <li class="movie" id="the-take" value="11" data-feed-order="10" data-release-date="2027-01-15" data-future-reminder
+            data-title="The Take" data-description="A seasoned thief recruits a former soldier for a Manhattan bank heist. The recruit has to decide where his loyalties lie when the target turns out to be the bank where his girlfriend works."
+            data-trailer="" data-date="Jan 15, 2027"
+            data-offer="Stream on Netflix" data-watch="https://www.netflix.com/tudum/articles/the-take-release-date-cast-news" data-watch-label="Release details"
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=The+Take+streaming+on+Netflix&amp;dates=20270115%2F20270116&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/at-home-the-take-stream.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/1ra8PqdnBCdYC2Cq5thIDaXJl2a.jpg" alt="" loading="lazy" decoding="async"><span class="rank">11</span></span>
+            <span><strong>The Take</strong><span class="release-date">Stream on Netflix</span><span class="release-date">Jan 15, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Take, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add The Take to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="ink" value="17" data-feed-order="16" data-release-date="2027-01-08" data-future-reminder
+            data-title="Ink" data-description="Rupert Murdoch recruits editor Larry Lamb to revive a struggling London newspaper in 1969. Their bet on a provocative new tabloid brings them up against Britain’s press establishment."
+            data-trailer="" data-date="Jan 8, 2027"
+            data-offer="Stream on Netflix" data-watch="https://www.whats-on-netflix.com/coming-soon/whats-coming-to-netflix-in-january-2027/" data-watch-label="Release details"
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Ink+streaming+on+Netflix&amp;dates=20270108%2F20270109&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/at-home-ink-stream.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/353607942/s166/ink-2026.jpg" alt="" loading="lazy" decoding="async"><span class="rank">17</span></span>
+            <span><strong>Ink</strong><span class="release-date">Stream on Netflix</span><span class="release-date">Jan 8, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Ink, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Ink to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="primetime" value="18" data-feed-order="17" data-release-date="2027-01-29" data-future-reminder
+            data-title="Primetime" data-description="Chris Hansen pursues a career-defining television moment while hosting To Catch a Predator. A sting goes wrong, forcing him to face the consequences of turning confrontations into entertainment."
+            data-trailer="" data-date="Jan 29, 2027"
+            data-offer="Stream on HBO Max" data-watch="https://comicbook.com/movies/news/every-movie-and-tv-show-coming-to-hbo-max-in-january-2027/" data-watch-label="Release details"
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Primetime+streaming+on+HBO+Max&amp;dates=20270129%2F20270130&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/at-home-primetime-stream.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://a24films.com/_next/image?url=https%3A%2F%2Fapi-asset-production.s3.amazonaws.com%2Fmedia%2Fimages%2Ftheatrical_poster_Primetime.jpg&amp;w=384&amp;q=75" alt="" loading="lazy" decoding="async"><span class="rank">18</span></span>
+            <span><strong>Primetime</strong><span class="release-date">Stream on HBO Max</span><span class="release-date">Jan 29, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Primetime, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Primetime to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li></ol></section><section class="home-tier" aria-labelledby="soon-unpriced"><h3 id="soon-unpriced">Rentals with prices TBA</h3><ol class="movies" role="list">
+        <li class="movie" id="digger" value="4" data-feed-order="3" data-release-date="2026-12-29" data-future-reminder
+            data-title="Digger" data-description="After his drilling sets off a disaster, oil baron Digger Rockwell races to contain it and casts himself as the one man who can save the world."
+            data-trailer="" data-date="Dec 29, 2026"
+            data-offer="Prime Video · Rental price TBA" data-watch="https://outondigital.com/movie/digger-2026/" data-watch-label="Release details"
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Digger+available+to+rent&amp;dates=20261229%2F20261230&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/at-home-digger-rent.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/340314707/s166/digger-2026.jpg" alt="" loading="lazy" decoding="async"><span class="rank">4</span></span>
+            <span><strong>Digger</strong><span class="release-date">Prime Video · Rental price TBA</span><span class="release-date">Dec 29, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Digger, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Digger to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+
+        <li class="movie" id="focker-in-law" value="5" data-feed-order="4" data-release-date="2026-12-29" data-future-reminder
+            data-title="Focker In-Law" data-description="Greg Focker grows suspicious when his son plans to propose to Olivia. Jack, who spent years scrutinizing Greg, welcomes her, and a family weekend turns into a new rivalry."
+            data-trailer="" data-date="Dec 29, 2026"
+            data-offer="Digital stores · Rental price TBA" data-watch="https://outondigital.com/movie/focker-in-law-2026/" data-watch-label="Release details"
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Focker+In-Law+available+to+rent&amp;dates=20261229%2F20261230&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/at-home-focker-in-law-rent.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg" alt="" loading="lazy" decoding="async"><span class="rank">5</span></span>
+            <span><strong>Focker In-Law</strong><span class="release-date">Digital stores · Rental price TBA</span><span class="release-date">Dec 29, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Focker In-Law, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Focker In-Law to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li></ol></section></section>
+    </div>
 
     <footer>
       <p>Checked <time datetime="2026-12-25">Dec 25, 2026</time>. Prices and dates may change.</p><p class="home-sources">Picks based on the U.S. Apple TV Store chart, streaming charts, and announced releases.</p>
       <a href="credits.html">Credits</a>
     </footer>
+    <p class="notice" id="notice" role="status"></p>
+    <noscript><p>Turn on JavaScript to search and use movie actions.</p></noscript>
   </main>
+
+  <dialog id="movie-detail" aria-labelledby="movie-title">
+    <div class="dialog-body">
+      <div class="dialog-heading">
+        <h2 id="movie-title"></h2>
+        <button class="button close" type="button" data-close aria-label="Close movie details">×</button>
+      </div>
+      <p class="detail-date" id="movie-date"></p>
+      <p class="release-date" id="movie-offer" hidden></p>
+      <p class="detail-description" id="movie-description"></p>
+      <div class="detail-actions">
+        <a class="button" id="trailer-link" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#play"/></svg> Watch trailer</a>
+        <a class="button" id="watch-link" target="_blank" rel="noopener noreferrer" hidden></a>
+        <span id="detail-quick-actions"></span>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="calendar-dialog" aria-labelledby="calendar-title">
+    <div class="dialog-body">
+      <div class="dialog-heading">
+        <h2 id="calendar-title">Choose a calendar</h2>
+        <button class="button close" type="button" data-close aria-label="Close calendar chooser">×</button>
+      </div>
+      <p class="muted">Movie Chase remembers your choice on this browser.</p>
+      <div class="calendar-options" role="group" aria-label="Calendar options">
+        <button class="button calendar-option" type="button" data-method="apple">
+          <strong>Apple Calendar</strong><span>Open an iCalendar file.</span>
+        </button>
+        <button class="button calendar-option" type="button" data-method="google">
+          <strong>Google Calendar</strong><span>Open a prefilled event in Google Calendar.</span>
+        </button>
+        <button class="button calendar-option" type="button" data-method="ics">
+          <strong>Outlook or other calendar</strong><span>Download an .ics file to import.</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+  <!-- OTHER RELEASES -->
+  <script>
+"use strict";
+
+const results = document.querySelector("#results");
+const movieList = document.querySelector("#movies");
+const otherReleases = document.querySelector("#other-releases")?.content;
+const theatricalCards = movieList
+  ? [...movieList.children, ...otherReleases.children].sort((first, second) => first.dataset.feedOrder - second.dataset.feedOrder)
+  : [];
+const searchBar = document.querySelector("#movie-search");
+const searchToggle = document.querySelector("#search-toggle");
+const query = document.querySelector("#query");
+const searchCount = document.querySelector("#search-count");
+const noReleases = document.querySelector("#no-releases");
+const noMatches = document.querySelector("#empty");
+const detailDialog = document.querySelector("#movie-detail");
+const detailActions = document.querySelector("#detail-quick-actions");
+const calendarDialog = document.querySelector("#calendar-dialog");
+const calendarOptions = [...calendarDialog.querySelectorAll("[data-method]")];
+const calendarKey = "movie-chase.calendar";
+const ratingPrefix = "movie-chase.rating.";
+const storageFallback = new Map();
+const notice = document.querySelector("#notice");
+let detailCard;
+let pendingCalendar;
+let noticeTimer;
+
+function readSetting(key) {
+  if (storageFallback.has(key)) return storageFallback.get(key);
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeSetting(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    storageFallback.delete(key);
+    return true;
+  } catch {
+    storageFallback.set(key, value);
+    return false;
+  }
+}
+
+function announce(message) {
+  clearTimeout(noticeTimer);
+  notice.textContent = message;
+  noticeTimer = setTimeout(() => { notice.textContent = ""; }, 3200);
+}
+
+function setSearch(expanded) {
+  searchBar.hidden = !expanded;
+  searchToggle.setAttribute("aria-expanded", String(expanded));
+  searchToggle.setAttribute("aria-label", expanded ? "Close search" : "Search movies");
+  searchToggle.querySelector("svg").toggleAttribute("hidden", expanded);
+  searchToggle.querySelector("span").hidden = !expanded;
+  if (expanded) {
+    query.focus();
+  } else {
+    query.value = "";
+    filterTrailers();
+    searchToggle.focus();
+  }
+}
+
+function searchText(text) {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+function localDate() {
+  const now = new Date();
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map(part => String(part).padStart(2, "0")).join("-");
+}
+
+function updateReleases(today) {
+  const pageCards = theatricalCards.filter(card => {
+    const date = card.dataset.releaseDate;
+    const group = date && date <= today ? "current" : "upcoming";
+    return group === movieList.dataset.releases;
+  });
+  if (pageCards.length !== movieList.children.length ||
+      pageCards.some(card => card.parentElement !== movieList)) {
+    movieList.replaceChildren(...pageCards);
+    pageCards.forEach((card, index) => {
+      card.value = index + 1;
+      card.querySelector(".rank").textContent = card.value;
+    });
+  }
+  filterTrailers();
+}
+
+function updatePage() {
+  const today = localDate();
+  if (movieList) updateReleases(today);
+  for (const card of results.querySelectorAll(".movie")) {
+    const image = card.querySelector("img");
+    if (image?.complete && !image.naturalWidth) image.hidden = true;
+    if (card.hasAttribute("data-future-reminder")) {
+      card.querySelector('[data-action="calendar"]').hidden = card.dataset.releaseDate <= today;
+    }
+    refreshRating(card);
+  }
+}
+
+function filterTrailers() {
+  const term = searchText(query.value.trim());
+  let count = 0;
+  for (const card of movieList.children) {
+    card.hidden = !searchText(card.dataset.title).includes(term);
+    if (!card.hidden) count += 1;
+  }
+  movieList.hidden = count === 0;
+  noReleases.hidden = movieList.children.length > 0 || Boolean(term);
+  searchCount.hidden = !term;
+  searchCount.textContent = term ? `${count} of ${movieList.children.length} movies` : "";
+  noMatches.hidden = !term || count > 0;
+}
+
+function ratingFor(card) {
+  const score = Number(readSetting(ratingPrefix + card.id));
+  return score === 1 || score === 2 ? score : 0;
+}
+
+function refreshRating(card) {
+  const score = ratingFor(card);
+  const buttons = [card.querySelector('[data-action="rate"]')];
+  if (detailCard === card && detailDialog.open) {
+    buttons.push(detailActions.querySelector('[data-action="rate"]'));
+  }
+  for (const button of buttons) {
+    button.querySelector(".rating-count").textContent = score;
+    button.classList.toggle("rated", score > 0);
+    button.setAttribute("aria-label", `Thumbs up for ${card.dataset.title}, ${score} out of 2`);
+  }
+}
+
+function cycleRating(card) {
+  const next = (ratingFor(card) + 1) % 3;
+  if (!writeSetting(ratingPrefix + card.id, String(next))) {
+    announce("This browser can remember ratings for this visit.");
+  }
+  refreshRating(card);
+}
+
+function showMovie(card) {
+  detailCard = card;
+  document.querySelector("#movie-title").textContent = card.dataset.title;
+  document.querySelector("#movie-date").textContent = card.dataset.date;
+  document.querySelector("#movie-description").textContent = card.dataset.description;
+  const offer = document.querySelector("#movie-offer");
+  offer.textContent = card.dataset.offer;
+  offer.hidden = !card.dataset.offer;
+  document.querySelector("#watch-link").textContent = card.dataset.watchLabel;
+  for (const [id, url] of [["trailer-link", card.dataset.trailer], ["watch-link", card.dataset.watch]]) {
+    const link = document.getElementById(id);
+    link.hidden = !url;
+    if (url) link.href = url;
+    else link.removeAttribute("href");
+  }
+  if (card.hasAttribute("data-future-reminder")) {
+    card.querySelector('[data-action="calendar"]').hidden = card.dataset.releaseDate <= localDate();
+  }
+  detailActions.replaceChildren(...card.querySelector(".movie-actions").cloneNode(true).children);
+  detailDialog.showModal();
+}
+
+function calendarMethod() {
+  return calendarOptions.find(option => option.dataset.method === readSetting(calendarKey));
+}
+
+function chooseCalendar(card) {
+  pendingCalendar = card;
+  document.querySelector("#calendar-title").textContent = card ? "Choose a calendar" : "Calendar settings";
+  const selected = calendarMethod();
+  for (const option of calendarOptions) {
+    option.classList.toggle("rated", option === selected);
+    option.setAttribute("aria-pressed", String(option === selected));
+  }
+  calendarDialog.showModal();
+  (selected || calendarOptions[0]).focus();
+}
+
+function openCalendar(card, method) {
+  const link = document.createElement("a");
+  if (method === "google") {
+    link.href = card.dataset.google;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  } else {
+    link.href = card.dataset.ics;
+    if (method === "ics") link.download = card.dataset.ics.split("/").pop();
+  }
+  link.hidden = true;
+  document.body.append(link);
+  link.click();
+  link.remove();
+}
+
+function movieAction(event, card) {
+  const button = event.target.closest("[data-action]");
+  if (!button || !card || button.disabled) return;
+  if (button.dataset.action === "detail") showMovie(card);
+  if (button.dataset.action === "rate") cycleRating(card);
+  if (button.dataset.action === "calendar" && card.dataset.ics &&
+      (!card.hasAttribute("data-future-reminder") || card.dataset.releaseDate > localDate())) {
+    const method = calendarMethod();
+    if (method) {
+      openCalendar(card, method.dataset.method);
+    } else {
+      chooseCalendar(card);
+    }
+  }
+}
+
+searchToggle.addEventListener("click", () => setSearch(searchBar.hidden));
+query.addEventListener("input", filterTrailers);
+query.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    setSearch(false);
+  }
+});
+results.addEventListener("click", event => movieAction(event, event.target.closest(".movie")));
+results.addEventListener("error", event => {
+  if (event.target instanceof HTMLImageElement) event.target.hidden = true;
+}, true);
+detailActions.addEventListener("click", event => movieAction(event, detailCard));
+document.querySelector("#calendar-settings").addEventListener("click", () => chooseCalendar(null));
+document.querySelectorAll("[data-close]").forEach(button => {
+  button.addEventListener("click", () => button.closest("dialog").close());
+});
+calendarDialog.addEventListener("click", event => {
+  const method = event.target.closest("[data-method]");
+  if (!method) return;
+  const stored = writeSetting(calendarKey, method.dataset.method);
+  const card = pendingCalendar;
+  calendarDialog.close();
+  if (!stored) announce("This browser can remember your calendar choice for this visit.");
+  else if (!card) announce(`Calendar set to ${method.querySelector("strong").textContent}.`);
+  if (card) openCalendar(card, method.dataset.method);
+});
+window.addEventListener("storage", event => {
+  if (event.key === null || event.key.startsWith(ratingPrefix)) {
+    for (const card of results.querySelectorAll(".movie")) refreshRating(card);
+  }
+});
+window.addEventListener("pageshow", event => {
+  if (event.persisted) updatePage();
+});
+updatePage();
+</script>
 </body>
 </html>

@@ -82,11 +82,6 @@ footer { display: grid; gap: 4px; margin-top: 20px; line-height: 1.45; }
 .home-window h2 { font-size: 1.2rem; }
 .home-tier { margin-top: 16px; }
 .home-tier h3 { margin: 0 0 8px; font-size: .92rem; color: var(--accent); }
-.home-movie { padding: 10px; }
-.home-movie .movie-info { grid-template-columns: minmax(0, 1fr); }
-.home-movie .movie-info:has(.poster) { grid-template-columns: 40px minmax(0, 1fr); }
-.home-movie .movie-info:hover strong { color: inherit; }
-.home-movie .release-date { overflow-wrap: anywhere; }
 .home-sources { max-width: 65ch; }
 
 dialog { width: min(470px, calc(100% - 24px)); max-height: calc(100% - 32px); overflow: auto; padding: 0; border: 1px solid #6e5542; border-radius: 13px; background: var(--surface); color: var(--text); }
