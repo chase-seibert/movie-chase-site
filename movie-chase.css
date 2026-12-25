@@ -70,7 +70,6 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .movie-info:hover strong { color: var(--accent); }
 .poster { display: grid; position: relative; place-items: center; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 5px; background: #322922; color: #a99b8d; }
 .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.86); }
-.rank { position: absolute; bottom: 2px; left: 2px; padding: 1px 4px; border-radius: 3px; background: #151412ef; color: var(--text); font-size: .68rem; font-variant-numeric: tabular-nums; }
 .movie-info strong { display: block; font-size: 1rem; line-height: 1.2; overflow-wrap: anywhere; }
 .release-date { display: block; margin-top: 4px; color: var(--muted); font-size: .79rem; }
 .empty { margin-top: 14px; color: var(--muted); }
