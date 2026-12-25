@@ -61,7 +61,7 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .button:disabled { opacity: .5; cursor: default; }
 .button.rated { color: var(--accent); background: var(--selected); border-color: #765741; }
 .release-nav { display: flex; gap: 6px; max-width: 27rem; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
-.release-nav a { display: grid; flex: 1; place-items: center; min-height: 44px; padding: 0 12px; border: 1px solid transparent; border-radius: 7px; color: var(--muted); font-weight: 650; text-decoration: none; }
+.release-nav a { display: grid; flex: 1; place-items: center; min-height: 44px; padding: 0 clamp(6px, 2vw, 12px); border: 1px solid transparent; border-radius: 7px; color: var(--muted); font-weight: 650; text-decoration: none; white-space: nowrap; }
 .release-nav a:hover { color: var(--text); border-color: var(--line); }
 .release-nav a[aria-current="page"] { color: var(--accent); background: var(--selected); border-color: #765741; }
 .release-intro { margin-bottom: 18px; color: var(--muted); line-height: 1.48; text-wrap: pretty; }
@@ -84,6 +84,19 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .release-date { display: block; margin-top: 4px; color: var(--muted); font-size: .79rem; }
 .empty { margin-top: 14px; color: var(--muted); }
 footer { display: grid; gap: 4px; margin-top: 20px; line-height: 1.45; }
+
+.home-window { margin-top: 28px; }
+.home-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.home-jump .button { color: var(--accent); }
+.home-window h2 { font-size: 1.2rem; }
+.home-tier { margin-top: 16px; }
+.home-tier h3 { margin: 0 0 8px; font-size: .92rem; color: var(--accent); }
+.home-movie { padding: 10px; }
+.home-movie .movie-info { grid-template-columns: minmax(0, 1fr); }
+.home-movie .movie-info:has(.poster) { grid-template-columns: 40px minmax(0, 1fr); }
+.home-movie .movie-info:hover strong { color: inherit; }
+.home-movie .release-date { overflow-wrap: anywhere; }
+.home-sources { max-width: 65ch; }
 
 dialog { width: min(470px, calc(100% - 24px)); max-height: calc(100% - 32px); overflow: auto; padding: 0; border: 1px solid #6e5542; border-radius: 13px; background: var(--surface); color: var(--text); }
 dialog::backdrop { background: #080706b8; }
@@ -153,6 +166,7 @@ dialog::backdrop { background: #080706b8; }
     <nav class="release-nav" aria-label="Releases">
       <a href="index.html" aria-current="page">Current</a>
       <a href="upcoming.html">Upcoming</a>
+      <a href="streaming.html">At home</a>
     </nav>
     <p class="release-intro" hidden>Watching previews at the theater? Set a reminder for the movies you want to see.</p>
 
@@ -278,6 +292,62 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
+        <li class="movie" id="jumanji-open-world" value="9" data-feed-order="9" data-release-date="2026-12-25"
+            data-title="Jumanji: Open World" data-description="The Jumanji players reunite when the game breaks out of its console and sends its dangers into their world."
+            data-trailer="https://www.youtube.com/watch?v=SLiWA0DIMQw" data-date="Dec 25, 2026"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg" alt="" loading="lazy" decoding="async"><span class="rank">9</span></span>
+            <span><strong>Jumanji: Open World</strong><span class="release-date">Dec 25, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Jumanji: Open World, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="mr-irrelevant" value="10" data-feed-order="11" data-release-date="2026-12-25"
+            data-title="Mr. Irrelevant" data-description="John Tuggle, the last pick in the 1983 NFL Draft, fights to earn a place with the New York Giants in this true-story sports drama."
+            data-trailer="https://www.youtube.com/watch?v=JekP9UleNaQ" data-date="Dec 25, 2026"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg" alt="" loading="lazy" decoding="async"><span class="rank">10</span></span>
+            <span><strong>Mr. Irrelevant</strong><span class="release-date">Dec 25, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Mr. Irrelevant, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="werwulf" value="11" data-feed-order="17" data-release-date="2026-12-25"
+            data-title="Werwulf" data-description="In medieval England, a man cursed to become a werewolf with each full moon faces a hunt that threatens the people closest to him."
+            data-trailer="https://www.youtube.com/watch?v=CL1EFACsWag" data-date="Dec 25, 2026"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg" alt="" loading="lazy" decoding="async"><span class="rank">11</span></span>
+            <span><strong>Werwulf</strong><span class="release-date">Dec 25, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Werwulf, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="artificial" value="12" data-feed-order="20" data-release-date="2026-12-25"
+            data-title="Artificial" data-description="As OpenAI’s influence grows, Sam Altman and Ilya Sutskever find themselves on opposite sides of a boardroom fight over the company’s future."
+            data-trailer="https://www.youtube.com/watch?v=ufeJbTNq-BI" data-date="Dec 25, 2026"
+            data-google="" data-ics="">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg" alt="" loading="lazy" decoding="async"><span class="rank">12</span></span>
+            <span><strong>Artificial</strong><span class="release-date">Dec 25, 2026</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Artificial, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+          </div>
+        </li>
       </ol>
       <p class="empty" id="no-releases" hidden>No current releases in this snapshot.</p>
       <p class="empty" id="empty" hidden>No matches. Try a few letters from the title.</p>
@@ -341,26 +411,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="jumanji-open-world" value="2" data-feed-order="9" data-release-date="2026-12-25"
-            data-title="Jumanji: Open World" data-description="The Jumanji players reunite when the game breaks out of its console and sends its dangers into their world."
-            data-trailer="https://www.youtube.com/watch?v=SLiWA0DIMQw" data-date="Dec 25, 2026"
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg" alt="" loading="lazy" decoding="async"><span class="rank">2</span></span>
-            <span><strong>Jumanji: Open World</strong><span class="release-date">Dec 25, 2026</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Jumanji: Open World, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="the-lord-of-the-rings-the-hunt-for-gollum" value="3" data-feed-order="10" data-release-date="2027-12-17"
+        <li class="movie" id="the-lord-of-the-rings-the-hunt-for-gollum" value="2" data-feed-order="10" data-release-date="2027-12-17"
             data-title="The Lord of the Rings: The Hunt for Gollum" data-description="Aragorn and Gandalf seek Gollum as they piece together what he knows about the One Ring."
             data-trailer="https://www.youtube.com/watch?v=xzusELQ8lJU" data-date="Dec 17, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xXZdyOcQtCmivHyAY5OOdxDoWAs.jpg" alt="" loading="lazy" decoding="async"><span class="rank">3</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xXZdyOcQtCmivHyAY5OOdxDoWAs.jpg" alt="" loading="lazy" decoding="async"><span class="rank">2</span></span>
             <span><strong>The Lord of the Rings: The Hunt for Gollum</strong><span class="release-date">Dec 17, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -369,26 +425,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="mr-irrelevant" value="4" data-feed-order="11" data-release-date="2026-12-25"
-            data-title="Mr. Irrelevant" data-description="John Tuggle, the last pick in the 1983 NFL Draft, fights to earn a place with the New York Giants in this true-story sports drama."
-            data-trailer="https://www.youtube.com/watch?v=JekP9UleNaQ" data-date="Dec 25, 2026"
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg" alt="" loading="lazy" decoding="async"><span class="rank">4</span></span>
-            <span><strong>Mr. Irrelevant</strong><span class="release-date">Dec 25, 2026</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Mr. Irrelevant, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="sonic-the-hedgehog-4" value="5" data-feed-order="12" data-release-date="2027-03-19"
+        <li class="movie" id="sonic-the-hedgehog-4" value="3" data-feed-order="12" data-release-date="2027-03-19"
             data-title="Sonic the Hedgehog 4" data-description="When Amy warns that Dr. Robotnik is back, Sonic and his friends race through time to stop him and Metal Sonic."
             data-trailer="https://www.youtube.com/watch?v=lbnbHkpQRPw" data-date="Mar 19, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/fszzCq8FHAw0Z5aTu9EuRtcpDuP.jpg" alt="" loading="lazy" decoding="async"><span class="rank">5</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/fszzCq8FHAw0Z5aTu9EuRtcpDuP.jpg" alt="" loading="lazy" decoding="async"><span class="rank">3</span></span>
             <span><strong>Sonic the Hedgehog 4</strong><span class="release-date">Mar 19, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -397,12 +439,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="godzilla-x-kong-supernova" value="6" data-feed-order="13" data-release-date="2027-03-26"
+        <li class="movie" id="godzilla-x-kong-supernova" value="4" data-feed-order="13" data-release-date="2027-03-26"
             data-title="Godzilla x Kong: Supernova" data-description="Crystalline meteors bring a new threat to Earth, drawing a rookie Monarch employee, Godzilla and Kong into a fight with cosmic stakes."
             data-trailer="https://www.youtube.com/watch?v=7-H5jiGZeTM" data-date="Mar 26, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/te3tfcwTadbDU3sCo72fBbOgbtH.jpg" alt="" loading="lazy" decoding="async"><span class="rank">6</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/te3tfcwTadbDU3sCo72fBbOgbtH.jpg" alt="" loading="lazy" decoding="async"><span class="rank">4</span></span>
             <span><strong>Godzilla x Kong: Supernova</strong><span class="release-date">Mar 26, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -411,12 +453,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="how-to-train-your-dragon-2" value="7" data-feed-order="14" data-release-date="2027-05-21"
+        <li class="movie" id="how-to-train-your-dragon-2" value="5" data-feed-order="14" data-release-date="2027-05-21"
             data-title="How to Train Your Dragon 2" data-description="Hiccup and Toothless discover a hidden dragon sanctuary and meet Valka, Hiccup&#x27;s long-lost mother, as a conqueror threatens Berk."
             data-trailer="https://www.youtube.com/watch?v=M34P44nuRRc" data-date="May 21, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/cCWu39xB8P5SFRCaCxgkzmxy9jE.jpg" alt="" loading="lazy" decoding="async"><span class="rank">7</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/cCWu39xB8P5SFRCaCxgkzmxy9jE.jpg" alt="" loading="lazy" decoding="async"><span class="rank">5</span></span>
             <span><strong>How to Train Your Dragon 2</strong><span class="release-date">May 21, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -425,12 +467,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="narnia-the-magician-s-nephew" value="8" data-feed-order="15" data-release-date="2027-02-12"
+        <li class="movie" id="narnia-the-magician-s-nephew" value="6" data-feed-order="15" data-release-date="2027-02-12"
             data-title="Narnia: The Magician&#x27;s Nephew" data-description="Digory and Polly discover a way to travel between worlds and witness the creation of Narnia."
             data-trailer="https://www.youtube.com/watch?v=rUDxKRL2MPU" data-date="Feb 12, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/DuNa7LRXtUKaokpMUYTQX77lE7.jpg" alt="" loading="lazy" decoding="async"><span class="rank">8</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/DuNa7LRXtUKaokpMUYTQX77lE7.jpg" alt="" loading="lazy" decoding="async"><span class="rank">6</span></span>
             <span><strong>Narnia: The Magician&#x27;s Nephew</strong><span class="release-date">Feb 12, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -439,12 +481,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="spider-man-beyond-the-spider-verse" value="9" data-feed-order="16" data-release-date="2027-06-18"
+        <li class="movie" id="spider-man-beyond-the-spider-verse" value="7" data-feed-order="16" data-release-date="2027-06-18"
             data-title="Spider-Man: Beyond the Spider-Verse" data-description="Hunted by the Spider Society, Miles Morales is stranded in a universe where another version of himself became the Prowler."
             data-trailer="https://www.youtube.com/watch?v=pDFKv81BxFU" data-date="Jun 18, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/jsMslDmt9Epo7Psq1JQph6Wukm3.jpg" alt="" loading="lazy" decoding="async"><span class="rank">9</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/jsMslDmt9Epo7Psq1JQph6Wukm3.jpg" alt="" loading="lazy" decoding="async"><span class="rank">7</span></span>
             <span><strong>Spider-Man: Beyond the Spider-Verse</strong><span class="release-date">Jun 18, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -453,26 +495,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="werwulf" value="10" data-feed-order="17" data-release-date="2026-12-25"
-            data-title="Werwulf" data-description="In medieval England, a man cursed to become a werewolf with each full moon faces a hunt that threatens the people closest to him."
-            data-trailer="https://www.youtube.com/watch?v=CL1EFACsWag" data-date="Dec 25, 2026"
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg" alt="" loading="lazy" decoding="async"><span class="rank">10</span></span>
-            <span><strong>Werwulf</strong><span class="release-date">Dec 25, 2026</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Werwulf, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="the-take" value="11" data-feed-order="18" data-release-date="2027-01-15"
+        <li class="movie" id="the-take" value="8" data-feed-order="18" data-release-date="2027-01-15"
             data-title="The Take" data-description="The plans of a bank guard, a teller and a master thief collide in a heist built on deception and double-crosses."
             data-trailer="https://www.youtube.com/watch?v=XR0zx5NUu-I" data-date="Jan 15, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/1ra8PqdnBCdYC2Cq5thIDaXJl2a.jpg" alt="" loading="lazy" decoding="async"><span class="rank">11</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/1ra8PqdnBCdYC2Cq5thIDaXJl2a.jpg" alt="" loading="lazy" decoding="async"><span class="rank">8</span></span>
             <span><strong>The Take</strong><span class="release-date">Jan 15, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -481,12 +509,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="star-wars-starfighter" value="12" data-feed-order="19" data-release-date="2027-05-28"
+        <li class="movie" id="star-wars-starfighter" value="9" data-feed-order="19" data-release-date="2027-05-28"
             data-title="Star Wars: Starfighter" data-description="Pilot Kade Auberon&#x27;s adventures take a new turn when a boy named Rone tracks him down with an urgent message from his mother."
             data-trailer="https://www.youtube.com/watch?v=-2--8j4JRcI" data-date="May 28, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/rUK3Q0MvGoUHmqh2ARsmyEWJGZZ.jpg" alt="" loading="lazy" decoding="async"><span class="rank">12</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/rUK3Q0MvGoUHmqh2ARsmyEWJGZZ.jpg" alt="" loading="lazy" decoding="async"><span class="rank">9</span></span>
             <span><strong>Star Wars: Starfighter</strong><span class="release-date">May 28, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -495,26 +523,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="artificial" value="13" data-feed-order="20" data-release-date="2026-12-25"
-            data-title="Artificial" data-description="As OpenAI’s influence grows, Sam Altman and Ilya Sutskever find themselves on opposite sides of a boardroom fight over the company’s future."
-            data-trailer="https://www.youtube.com/watch?v=ufeJbTNq-BI" data-date="Dec 25, 2026"
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg" alt="" loading="lazy" decoding="async"><span class="rank">13</span></span>
-            <span><strong>Artificial</strong><span class="release-date">Dec 25, 2026</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Artificial, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="the-beekeeper-2" value="14" data-feed-order="21" data-release-date="2027-01-15"
+        <li class="movie" id="the-beekeeper-2" value="10" data-feed-order="21" data-release-date="2027-01-15"
             data-title="The Beekeeper 2" data-description="Former government assassin Adam Clay returns to settle old scores in the sequel starring Jason Statham."
             data-trailer="https://www.youtube.com/watch?v=5HK3wimDxBI" data-date="Jan 15, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xlutnD8qZkrZmaDVyzIRCJlrUPp.jpg" alt="" loading="lazy" decoding="async"><span class="rank">14</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xlutnD8qZkrZmaDVyzIRCJlrUPp.jpg" alt="" loading="lazy" decoding="async"><span class="rank">10</span></span>
             <span><strong>The Beekeeper 2</strong><span class="release-date">Jan 15, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -523,12 +537,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="panic-carefully" value="15" data-feed-order="22" data-release-date="2027-04-09"
+        <li class="movie" id="panic-carefully" value="11" data-feed-order="22" data-release-date="2027-04-09"
             data-title="Panic Carefully" data-description="Investigators pursue a masked criminal whose increasingly deadly attacks win him a growing following."
             data-trailer="https://www.youtube.com/watch?v=sjLK-uc_axg" data-date="Apr 9, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/lDUakE6o8tIjWfuu7QkqGGZNBi4.jpg" alt="" loading="lazy" decoding="async"><span class="rank">15</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/lDUakE6o8tIjWfuu7QkqGGZNBi4.jpg" alt="" loading="lazy" decoding="async"><span class="rank">11</span></span>
             <span><strong>Panic Carefully</strong><span class="release-date">Apr 9, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -537,12 +551,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="children-of-blood-and-bone" value="16" data-feed-order="23" data-release-date="2027-01-15"
+        <li class="movie" id="children-of-blood-and-bone" value="12" data-feed-order="23" data-release-date="2027-01-15"
             data-title="Children of Blood and Bone" data-description="In the kingdom of Orïsha, Zélie sets out to restore magic to her people after it was taken from them."
             data-trailer="https://www.youtube.com/watch?v=a20LtkPALYM" data-date="Jan 15, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/2Sh2uCJNwlaMxYqBO0Yu8Yd5DeE.jpg" alt="" loading="lazy" decoding="async"><span class="rank">16</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/2Sh2uCJNwlaMxYqBO0Yu8Yd5DeE.jpg" alt="" loading="lazy" decoding="async"><span class="rank">12</span></span>
             <span><strong>Children of Blood and Bone</strong><span class="release-date">Jan 15, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -551,12 +565,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="slayground" value="17" data-feed-order="24" data-release-date="2027-01-29"
+        <li class="movie" id="slayground" value="13" data-feed-order="24" data-release-date="2027-01-29"
             data-title="Slayground" data-description="A haunted-house worker becomes a suspect after a killing spree at the Halloween attraction where he works."
             data-trailer="https://www.youtube.com/watch?v=J1rximt1bEQ" data-date="Jan 29, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/tddu1x7RGU4GVWCsnGIeo7UHYL.jpg" alt="" loading="lazy" decoding="async"><span class="rank">17</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/tddu1x7RGU4GVWCsnGIeo7UHYL.jpg" alt="" loading="lazy" decoding="async"><span class="rank">13</span></span>
             <span><strong>Slayground</strong><span class="release-date">Jan 29, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -565,12 +579,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="varanasi" value="18" data-feed-order="25" data-release-date="2027-04-07"
+        <li class="movie" id="varanasi" value="14" data-feed-order="25" data-release-date="2027-04-07"
             data-title="Vāranāsi" data-description="S. S. Rajamouli’s Telugu adventure follows Rudhra on a journey across continents and eras, mixing time travel with Hindu mythology."
             data-trailer="https://www.youtube.com/watch?v=jDGETw3YAHc" data-date="Apr 7, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/bBl3z0bMqt9piOmLDzgbKR8RECJ.jpg" alt="" loading="lazy" decoding="async"><span class="rank">18</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/bBl3z0bMqt9piOmLDzgbKR8RECJ.jpg" alt="" loading="lazy" decoding="async"><span class="rank">14</span></span>
             <span><strong>Vāranāsi</strong><span class="release-date">Apr 7, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -579,12 +593,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="karoshi" value="19" data-feed-order="26" data-release-date="2027-02-05"
+        <li class="movie" id="karoshi" value="15" data-feed-order="26" data-release-date="2027-02-05"
             data-title="Karōshi" data-description="After an employee dies, an outsider infiltrates a powerful Manhattan corporation and exposes what lies beneath its polished image."
             data-trailer="https://www.youtube.com/watch?v=kFaq56Xp_Z8" data-date="Feb 5, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xOwetUoCyca3yYlqZ5rlElgXiTV.jpg" alt="" loading="lazy" decoding="async"><span class="rank">19</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xOwetUoCyca3yYlqZ5rlElgXiTV.jpg" alt="" loading="lazy" decoding="async"><span class="rank">15</span></span>
             <span><strong>Karōshi</strong><span class="release-date">Feb 5, 2027</span></span>
           </button>
           <div class="movie-actions">
@@ -593,12 +607,12 @@ dialog::backdrop { background: #080706b8; }
             </button>
           </div>
         </li>
-        <li class="movie" id="spaceballs-the-new-one" value="20" data-feed-order="27" data-release-date="2027-04-23"
+        <li class="movie" id="spaceballs-the-new-one" value="16" data-feed-order="27" data-release-date="2027-04-23"
             data-title="Spaceballs: The New One" data-description="The sci-fi spoof returns with original cast members Rick Moranis, Daphne Zuniga and Bill Pullman alongside a new generation of characters."
             data-trailer="https://www.youtube.com/watch?v=ykEF7XkoZUY" data-date="Apr 23, 2027"
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xwwWL9qkjeTuxF3CfFtwY5UStIv.jpg" alt="" loading="lazy" decoding="async"><span class="rank">20</span></span>
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xwwWL9qkjeTuxF3CfFtwY5UStIv.jpg" alt="" loading="lazy" decoding="async"><span class="rank">16</span></span>
             <span><strong>Spaceballs: The New One</strong><span class="release-date">Apr 23, 2027</span></span>
           </button>
           <div class="movie-actions">

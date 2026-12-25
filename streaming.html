@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Find popular new movies to stream or rent in the U.S. and see what's coming soon.">
+  <title>Movie Chase | At home</title>
+  <style>
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  --page: #101011;
+  --surface: #1b1a19;
+  --line: #383430;
+  --text: #eae4dc;
+  --muted: #b6ada3;
+  --accent: #ebb185;
+  --selected: #36281f;
+  background: var(--page);
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: radial-gradient(ellipse 72rem 23rem at 96% 0%, #2b211c, transparent 75%); }
+h1, h2, p, ol { margin: 0; }
+button, input { font: inherit; }
+button { color: inherit; cursor: pointer; }
+a { color: var(--accent); }
+svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+.symbols, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.page { max-width: 1120px; margin: auto; padding: clamp(18px, 4vw, 43px) clamp(12px, 3.5vw, 38px) 22px; }
+.masthead { margin-bottom: clamp(20px, 3.5vw, 34px); }
+.masthead-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.masthead h1 { display: flex; align-items: center; gap: .34em; font-size: clamp(1.72rem, 5.3vw, 3.35rem); font-weight: 750; letter-spacing: -.055em; line-height: 1; }
+.masthead h1 svg { width: .86em; height: .86em; color: var(--accent); }
+.toolbar, .movie-actions, .detail-actions, #detail-quick-actions { display: flex; gap: 6px; }
+.toolbar { flex: none; }
+.toolbar button { padding: 0; }
+#search-toggle span { font-size: 1.45rem; line-height: 1; }
+#search-toggle[aria-expanded="true"], .rated { color: var(--accent); }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  background: var(--page);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: .88rem;
+  font-weight: 630;
+  text-decoration: none;
+}
+.button:hover:not(:disabled) { border-color: #997456; }
+.button:disabled { opacity: .5; cursor: default; }
+.button.rated { color: var(--accent); background: var(--selected); border-color: #765741; }
+.release-nav { display: flex; gap: 6px; max-width: 27rem; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
+.release-nav a { display: grid; flex: 1; place-items: center; min-height: 44px; padding: 0 clamp(6px, 2vw, 12px); border: 1px solid transparent; border-radius: 7px; color: var(--muted); font-weight: 650; text-decoration: none; white-space: nowrap; }
+.release-nav a:hover { color: var(--text); border-color: var(--line); }
+.release-nav a[aria-current="page"] { color: var(--accent); background: var(--selected); border-color: #765741; }
+.release-intro { margin-bottom: 18px; color: var(--muted); line-height: 1.48; text-wrap: pretty; }
+.search { display: flex; align-items: center; gap: 9px; padding: 0 12px; margin-bottom: 18px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--muted); }
+.search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search input { width: 100%; min-width: 0; min-height: 46px; outline: none; border: 0; color: var(--text); background: transparent; }
+.search input::placeholder { color: var(--muted); }
+#release-title { margin-bottom: 10px; font-size: clamp(1.1rem, 2.5vw, 1.38rem); line-height: 1.2; }
+.search-count, footer { color: var(--muted); font-size: .82rem; }
+.search-count { margin-bottom: 12px; }
+
+.movies { list-style: none; padding: 0; display: grid; gap: 8px; }
+.movie { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; min-width: 0; padding: 7px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.movie-info { display: grid; grid-template-columns: 47px minmax(0, 1fr); align-items: center; gap: 10px; padding: 0; border: 0; border-radius: 5px; background: transparent; text-align: start; }
+.movie-info:hover strong { color: var(--accent); }
+.poster { display: grid; position: relative; place-items: center; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 5px; background: #322922; color: #a99b8d; }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.86); }
+.rank { position: absolute; bottom: 2px; left: 2px; padding: 1px 4px; border-radius: 3px; background: #151412ef; color: var(--text); font-size: .68rem; font-variant-numeric: tabular-nums; }
+.movie-info strong { display: block; font-size: 1rem; line-height: 1.2; overflow-wrap: anywhere; }
+.release-date { display: block; margin-top: 4px; color: var(--muted); font-size: .79rem; }
+.empty { margin-top: 14px; color: var(--muted); }
+footer { display: grid; gap: 4px; margin-top: 20px; line-height: 1.45; }
+
+.home-window { margin-top: 28px; }
+.home-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.home-jump .button { color: var(--accent); }
+.home-window h2 { font-size: 1.2rem; }
+.home-tier { margin-top: 16px; }
+.home-tier h3 { margin: 0 0 8px; font-size: .92rem; color: var(--accent); }
+.home-movie { padding: 10px; }
+.home-movie .movie-info { grid-template-columns: minmax(0, 1fr); }
+.home-movie .movie-info:has(.poster) { grid-template-columns: 40px minmax(0, 1fr); }
+.home-movie .movie-info:hover strong { color: inherit; }
+.home-movie .release-date { overflow-wrap: anywhere; }
+.home-sources { max-width: 65ch; }
+
+dialog { width: min(470px, calc(100% - 24px)); max-height: calc(100% - 32px); overflow: auto; padding: 0; border: 1px solid #6e5542; border-radius: 13px; background: var(--surface); color: var(--text); }
+dialog::backdrop { background: #080706b8; }
+.dialog-body { padding: 16px; }
+.dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dialog-heading h2 { font-size: 1.35rem; line-height: 1.15; letter-spacing: -.02em; }
+.close { font-size: 1.3rem; }
+.dialog-body .muted { margin-top: 6px; color: var(--muted); }
+.calendar-options { display: grid; gap: 7px; margin-top: 13px; }
+.calendar-option { display: grid; justify-content: start; gap: 3px; padding: 9px 12px; text-align: left; }
+.calendar-option span { color: var(--muted); font-size: .8rem; font-weight: 400; }
+.detail-date { margin-top: 5px; color: var(--accent); }
+.detail-description { margin-top: 10px; line-height: 1.55; }
+.detail-actions { margin-top: 15px; flex-wrap: wrap; }
+.notice:not(:empty) { position: fixed; z-index: 1; bottom: max(12px, env(safe-area-inset-bottom)); right: 12px; max-width: min(330px, calc(100vw - 24px)); padding: 9px 13px; border: 1px solid #765741; border-radius: 8px; background: var(--surface); font-size: .85rem; }
+
+@media (min-width: 760px) {
+  .movies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 530px), (min-width: 760px) and (max-width: 880px) {
+  .movie-actions .calendar-label { display: none; }
+}
+@media (max-width: 530px) {
+  .movie { padding: 6px; }
+  .movie-info { grid-template-columns: 40px minmax(0, 1fr); gap: 7px; }
+  .movie-actions { gap: 4px; }
+  .movie-actions .button { padding: 0 6px; }
+  #calendar-dialog { margin-bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <h1>Movie Chase</h1>
+    </header>
+    <nav class="release-nav" aria-label="Releases">
+      <a href="index.html">Current</a>
+      <a href="upcoming.html">Upcoming</a>
+      <a href="streaming.html" aria-current="page">At home</a>
+    </nav>
+
+    <h2 id="release-title">Streaming &amp; rentals</h2>
+    <p class="release-intro">Up to 20 picks for U.S. viewers.</p>
+    <nav class="home-jump" aria-label="At-home sections"><a class="button" href="#new-standard">Lower-priced rentals</a><a class="button" href="#soon">Coming soon</a></nav>
+    <section class="home-window" aria-labelledby="new"><h2 id="new">New to watch</h2><section class="home-tier" aria-labelledby="new-premium"><h3 id="new-premium">Full-cost rentals · $19.99+</h3><ul class="movies" role="list"><li class="movie home-movie">
+      <div class="movie-info"><div><strong>I Play Rocky</strong>
+        <span class="release-date">$19.99 rental · Apple TV Store</span>
+        <time class="release-date" datetime="2026-11-20">Nov 20, 2026</time>
+      </div></div>
+      <a class="button" href="https://tv.apple.com/us/movie/i-play-rocky/umc.cmc.1dh4ec9fzf2c4eny88xwhq29i" aria-label="Rent · I Play Rocky">Rent</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>You Can See Everything</strong>
+        <span class="release-date">$19.99 rental · Apple TV Store</span>
+        <time class="release-date" datetime="2026-11-24">Nov 24, 2026</time>
+      </div></div>
+      <a class="button" href="https://tv.apple.com/us/movie/you-can-see-everything/umc.cmc.53krxiwz0dcf0t35gbnonzs0f" aria-label="Rent · You Can See Everything">Rent</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>Club Kid</strong>
+        <span class="release-date">$19.99 rental · Apple TV Store</span>
+        <time class="release-date" datetime="2026-12-22">Dec 22, 2026</time>
+      </div></div>
+      <a class="button" href="https://tv.apple.com/us/movie/club-kid/umc.cmc.1xds7jsewkxdwqrhmxvjy2yu6" aria-label="Rent · Club Kid">Rent</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>Wildwood</strong>
+        <span class="release-date">$19.99 rental · Apple TV Store</span>
+        <time class="release-date" datetime="2026-12-08">Dec 8, 2026</time>
+      </div></div>
+      <a class="button" href="https://tv.apple.com/us/movie/wildwood/umc.cmc.5bjftusuenktvslrkplp07th8" aria-label="Rent · Wildwood">Rent</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>Paper Tiger</strong>
+        <span class="release-date">$19.99 rental · Apple TV Store</span>
+        <time class="release-date" datetime="2026-12-15">Dec 15, 2026</time>
+      </div></div>
+      <a class="button" href="https://tv.apple.com/us/movie/paper-tiger/umc.cmc.49r2vdp734ishzcej303cao8y" aria-label="Rent · Paper Tiger">Rent</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>The Cat in the Hat</strong>
+        <span class="release-date">$19.99 rental · Apple TV Store</span>
+        <time class="release-date" datetime="2026-12-22">Dec 22, 2026</time>
+      </div></div>
+      <a class="button" href="https://tv.apple.com/us/movie/the-cat-in-the-hat/umc.cmc.4ivn5ix0n32h6xrvf4d53miqh" aria-label="Rent · The Cat in the Hat">Rent</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>Clayface</strong>
+        <span class="release-date">$19.99 rental · Apple TV Store</span>
+        <time class="release-date" datetime="2026-12-08">Dec 8, 2026</time>
+      </div></div>
+      <a class="button" href="https://tv.apple.com/us/movie/clayface/umc.cmc.56mz6mpp2rr4knrdvkv2xinxh" aria-label="Rent · Clayface">Rent</a>
+    </li></ul></section><section class="home-tier" aria-labelledby="new-standard"><h3 id="new-standard">Lower-priced rentals</h3><ul class="movies" role="list"><li class="movie home-movie">
+      <div class="movie-info"><div><strong>Street Fighter</strong>
+        <span class="release-date">$9.99 rental · Apple TV Store</span>
+        <time class="release-date" datetime="2026-12-01">Dec 1, 2026</time>
+      </div></div>
+      <a class="button" href="https://tv.apple.com/us/movie/street-fighter/umc.cmc.1mx1nsqamnhcjrce76sv5bma6" aria-label="Rent · Street Fighter">Rent</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>Wicker</strong>
+        <span class="release-date">$9.99 rental · Apple TV Store</span>
+        <time class="release-date" datetime="2026-11-24">Nov 24, 2026</time>
+      </div></div>
+      <a class="button" href="https://tv.apple.com/us/movie/wicker/umc.cmc.g0wi9a0mt2g3k77wcihnduel" aria-label="Rent · Wicker">Rent</a>
+    </li></ul></section><section class="home-tier" aria-labelledby="new-stream"><h3 id="new-stream">Streaming</h3><ul class="movies" role="list"><li class="movie home-movie">
+      <div class="movie-info"><div><strong>The Further Mis-Adventures of Cliff Booth</strong>
+        <span class="release-date">Stream on Netflix</span>
+        <time class="release-date" datetime="2026-12-23">Dec 23, 2026</time>
+      </div></div>
+      <a class="button" href="https://www.netflix.com/title/82054606" aria-label="Stream · The Further Mis-Adventures of Cliff Booth">Stream</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>Heart of the Beast</strong>
+        <span class="release-date">Stream on Paramount+</span>
+        <time class="release-date" datetime="2026-12-24">Dec 24, 2026</time>
+      </div></div>
+      <a class="button" href="https://www.paramountplus.com/movies/video/ALVE01M5FZ8JBXENYB77WHG8KT107F/" aria-label="Stream · Heart of the Beast">Stream</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>Ray Gunn</strong>
+        <span class="release-date">Stream on Netflix</span>
+        <time class="release-date" datetime="2026-12-18">Dec 18, 2026</time>
+      </div></div>
+      <a class="button" href="https://www.netflix.com/title/81756797" aria-label="Stream · Ray Gunn">Stream</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>Spa Weekend</strong>
+        <span class="release-date">Stream on Peacock</span>
+        <time class="release-date" datetime="2026-12-25">Dec 25, 2026</time>
+      </div></div>
+      <a class="button" href="https://www.peacocktv.com/watch-online/movies/spa-weekend/c4c5dca8-abcd-3121-96b0-ec6443f72fbe" aria-label="Stream · Spa Weekend">Stream</a>
+    </li></ul></section></section>
+<section class="home-window" aria-labelledby="soon"><h2 id="soon">Coming soon</h2><section class="home-tier" aria-labelledby="soon-premium"><h3 id="soon-premium">Full-cost rentals · $19.99+</h3><p class="release-date">No verified titles in this update.</p></section><section class="home-tier" aria-labelledby="soon-standard"><h3 id="soon-standard">Lower-priced rentals</h3><p class="release-date">No verified titles in this update.</p></section><section class="home-tier" aria-labelledby="soon-stream"><h3 id="soon-stream">Streaming</h3><ul class="movies" role="list"><li class="movie home-movie">
+      <div class="movie-info"><span class="poster"><img src="https://image.tmdb.org/t/p/w154/1ra8PqdnBCdYC2Cq5thIDaXJl2a.jpg" alt="" loading="lazy" decoding="async"></span><div><strong>The Take</strong>
+        <span class="release-date">Stream on Netflix</span>
+        <time class="release-date" datetime="2027-01-15">Jan 15, 2027</time>
+      </div></div>
+      <a class="button" href="https://www.netflix.com/tudum/articles/the-take-release-date-cast-news" aria-label="Details · The Take">Details</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>Ink</strong>
+        <span class="release-date">Stream on Netflix</span>
+        <time class="release-date" datetime="2027-01-08">Jan 8, 2027</time>
+      </div></div>
+      <a class="button" href="https://www.whats-on-netflix.com/coming-soon/whats-coming-to-netflix-in-january-2027/" aria-label="Details · Ink">Details</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><div><strong>Primetime</strong>
+        <span class="release-date">Stream on HBO Max</span>
+        <time class="release-date" datetime="2027-01-29">Jan 29, 2027</time>
+      </div></div>
+      <a class="button" href="https://comicbook.com/movies/news/every-movie-and-tv-show-coming-to-hbo-max-in-january-2027/" aria-label="Details · Primetime">Details</a>
+    </li></ul></section><section class="home-tier" aria-labelledby="soon-unpriced"><h3 id="soon-unpriced">Rentals with prices TBA</h3><ul class="movies" role="list"><li class="movie home-movie">
+      <div class="movie-info"><div><strong>Digger</strong>
+        <span class="release-date">Prime Video · Rental price TBA</span>
+        <time class="release-date" datetime="2026-12-29">Dec 29, 2026</time>
+      </div></div>
+      <a class="button" href="https://outondigital.com/movie/digger-2026/" aria-label="Details · Digger">Details</a>
+    </li>
+<li class="movie home-movie">
+      <div class="movie-info"><span class="poster"><img src="https://image.tmdb.org/t/p/w154/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg" alt="" loading="lazy" decoding="async"></span><div><strong>Focker In-Law</strong>
+        <span class="release-date">Digital stores · Rental price TBA</span>
+        <time class="release-date" datetime="2026-12-29">Dec 29, 2026</time>
+      </div></div>
+      <a class="button" href="https://outondigital.com/movie/focker-in-law-2026/" aria-label="Details · Focker In-Law">Details</a>
+    </li></ul></section></section>
+
+    <footer>
+      <p>Checked <time datetime="2026-12-25">Dec 25, 2026</time>. Prices and dates may change.</p><p class="home-sources">Picks based on the U.S. Apple TV Store chart, streaming charts, and announced releases.</p>
+      <a href="credits.html">Credits</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -52,7 +52,7 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .button:disabled { opacity: .5; cursor: default; }
 .button.rated { color: var(--accent); background: var(--selected); border-color: #765741; }
 .release-nav { display: flex; gap: 6px; max-width: 27rem; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
-.release-nav a { display: grid; flex: 1; place-items: center; min-height: 44px; padding: 0 12px; border: 1px solid transparent; border-radius: 7px; color: var(--muted); font-weight: 650; text-decoration: none; }
+.release-nav a { display: grid; flex: 1; place-items: center; min-height: 44px; padding: 0 clamp(6px, 2vw, 12px); border: 1px solid transparent; border-radius: 7px; color: var(--muted); font-weight: 650; text-decoration: none; white-space: nowrap; }
 .release-nav a:hover { color: var(--text); border-color: var(--line); }
 .release-nav a[aria-current="page"] { color: var(--accent); background: var(--selected); border-color: #765741; }
 .release-intro { margin-bottom: 18px; color: var(--muted); line-height: 1.48; text-wrap: pretty; }
@@ -75,6 +75,19 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .release-date { display: block; margin-top: 4px; color: var(--muted); font-size: .79rem; }
 .empty { margin-top: 14px; color: var(--muted); }
 footer { display: grid; gap: 4px; margin-top: 20px; line-height: 1.45; }
+
+.home-window { margin-top: 28px; }
+.home-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.home-jump .button { color: var(--accent); }
+.home-window h2 { font-size: 1.2rem; }
+.home-tier { margin-top: 16px; }
+.home-tier h3 { margin: 0 0 8px; font-size: .92rem; color: var(--accent); }
+.home-movie { padding: 10px; }
+.home-movie .movie-info { grid-template-columns: minmax(0, 1fr); }
+.home-movie .movie-info:has(.poster) { grid-template-columns: 40px minmax(0, 1fr); }
+.home-movie .movie-info:hover strong { color: inherit; }
+.home-movie .release-date { overflow-wrap: anywhere; }
+.home-sources { max-width: 65ch; }
 
 dialog { width: min(470px, calc(100% - 24px)); max-height: calc(100% - 32px); overflow: auto; padding: 0; border: 1px solid #6e5542; border-radius: 13px; background: var(--surface); color: var(--text); }
 dialog::backdrop { background: #080706b8; }
