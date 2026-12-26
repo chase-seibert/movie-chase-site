@@ -60,8 +60,8 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .button:hover:not(:disabled) { border-color: #997456; }
 .button:disabled { opacity: .5; cursor: default; }
 .button.rated { color: var(--accent); background: var(--selected); border-color: #765741; }
-.release-nav { display: flex; gap: 6px; max-width: 27rem; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
-.release-nav a { display: grid; flex: 1; place-items: center; min-height: 44px; padding: 0 clamp(6px, 2vw, 12px); border: 1px solid transparent; border-radius: 7px; color: var(--muted); font-weight: 650; text-decoration: none; white-space: nowrap; }
+.release-nav { display: flex; gap: 6px; max-width: 30rem; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
+.release-nav a { display: grid; flex: 1; place-items: center; min-height: 44px; padding: 0 clamp(4px, 1.3vw, 12px); border: 1px solid transparent; border-radius: 7px; color: var(--muted); font-weight: 650; text-decoration: none; white-space: nowrap; }
 .release-nav a:hover { color: var(--text); border-color: var(--line); }
 .release-nav a[aria-current="page"] { color: var(--accent); background: var(--selected); border-color: #765741; }
 .release-intro { margin-bottom: 18px; color: var(--muted); line-height: 1.48; text-wrap: pretty; }
@@ -69,7 +69,8 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .search input { width: 100%; min-width: 0; min-height: 46px; outline: none; border: 0; color: var(--text); background: transparent; }
 .search input::placeholder { color: var(--muted); }
-#release-title { margin-bottom: 10px; font-size: clamp(1.1rem, 2.5vw, 1.38rem); line-height: 1.2; }
+#release-title, .theatrical-heading { margin-bottom: 10px; font-size: clamp(1.1rem, 2.5vw, 1.38rem); line-height: 1.2; }
+.theatrical-window:not([hidden]) + .theatrical-window { margin-top: 28px; }
 .search-count, footer { color: var(--muted); font-size: .82rem; }
 .search-count { margin-bottom: 12px; }
 
@@ -120,6 +121,15 @@ dialog::backdrop { background: #080706b8; }
   .movie-actions .button { padding: 0 6px; }
   #calendar-dialog { margin-bottom: max(12px, env(safe-area-inset-bottom)); }
 }
+@media (max-width: 380px) {
+  .release-nav { gap: 3px; }
+  .release-nav a { font-size: .875rem; }
+  #saved-movies .movie-actions:has([data-action="calendar"]:not([hidden])) {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+  }
+  #saved-movies .movie-actions [data-action="remove"] { grid-column: 1 / -1; }
+}
 </style>
 </head>
 <body>
@@ -157,12 +167,11 @@ dialog::backdrop { background: #080706b8; }
       </div>
     </header>
 
-    <nav class="release-nav" aria-label="Releases">
-      <a href="index.html" data-nav="current">Current</a>
-      <a href="upcoming.html" data-nav="upcoming">Upcoming</a>
+    <nav class="release-nav" aria-label="Movie lists">
+      <a href="index.html" data-nav="theaters">In theaters</a>
       <a href="streaming.html" aria-current="page">At home</a>
+      <a href="saved.html" data-nav="saved">Saved</a>
     </nav>
-    <p class="release-intro" hidden>Watching previews at the theater? Set a reminder for the movies you want to see.</p>
 
     <label class="search" id="movie-search" hidden>
       <svg aria-hidden="true"><use href="#search-icon"/></svg>
@@ -179,7 +188,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/8e/6a/6c/8e6a6c8f-0233-0351-72d0-d29f6086cbae/2000x3000_IPlayRocky.jpg/154x231.jpg" alt="" loading="eager" decoding="async"></span>
-            <span><strong>I Play Rocky</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Nov 20, 2026</span></span>
+            <span><strong>I Play Rocky</strong><span class="release-date movie-card-offer">$19.99 rental · Apple TV Store</span><span class="release-date movie-card-date">Nov 20, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for I Play Rocky, 0 out of 2">
@@ -195,7 +204,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/29/20/09/29200956-5d33-cef5-ad02-8e290100f4e9/A24-YouCanSeeEverything-Transactional-Movies-Cover.jpg/154x231.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>You Can See Everything</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Nov 24, 2026</span></span>
+            <span><strong>You Can See Everything</strong><span class="release-date movie-card-offer">$19.99 rental · Apple TV Store</span><span class="release-date movie-card-date">Nov 24, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for You Can See Everything, 0 out of 2">
@@ -211,7 +220,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/f4/b5/bf/f4b5bf4c-3f25-0c53-c233-c2333ff32451/A24-ClubKid-Transactional-Movies-Cover.png/154x231.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Club Kid</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Dec 22, 2026</span></span>
+            <span><strong>Club Kid</strong><span class="release-date movie-card-offer">$19.99 rental · Apple TV Store</span><span class="release-date movie-card-date">Dec 22, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Club Kid, 0 out of 2">
@@ -227,7 +236,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/55/09/54/55095453-24d1-d810-aa82-9ab84cd058a7/Wildwood_iTunes_BoxArt_2000x3000.jpg/154x231.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Wildwood</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Dec 8, 2026</span></span>
+            <span><strong>Wildwood</strong><span class="release-date movie-card-offer">$19.99 rental · Apple TV Store</span><span class="release-date movie-card-date">Dec 8, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Wildwood, 0 out of 2">
@@ -243,7 +252,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/4d/be/d1/4dbed151-1dec-9d03-11bd-d08142b038b5/Paper_Tiger_Apple_2000x3000_Keyart.png/154x231.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Paper Tiger</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Dec 15, 2026</span></span>
+            <span><strong>Paper Tiger</strong><span class="release-date movie-card-offer">$19.99 rental · Apple TV Store</span><span class="release-date movie-card-date">Dec 15, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Paper Tiger, 0 out of 2">
@@ -259,7 +268,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/d9/4f/82/d94f82d3-482f-ccef-89e9-2c577d3efd4a/CatintheHat_2026_PREM_V_KA_TT_2000x3000_300dpi_EN.jpg/154x231.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>The Cat in the Hat</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Dec 22, 2026</span></span>
+            <span><strong>The Cat in the Hat</strong><span class="release-date movie-card-offer">$19.99 rental · Apple TV Store</span><span class="release-date movie-card-date">Dec 22, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Cat in the Hat, 0 out of 2">
@@ -275,7 +284,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/61/80/60/6180607b-8c74-3c21-3dee-6cd9b9e7be90/Clayface_STD_PREM_V_KA_TT_2000x3000_300dpi_EN.jpg/154x231.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Clayface</strong><span class="release-date">$19.99 rental · Apple TV Store</span><span class="release-date">Dec 8, 2026</span></span>
+            <span><strong>Clayface</strong><span class="release-date movie-card-offer">$19.99 rental · Apple TV Store</span><span class="release-date movie-card-date">Dec 8, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Clayface, 0 out of 2">
@@ -290,7 +299,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/fc/d1/e3/fcd1e3b5-3f90-fa34-6e39-1a71b5c96ba8/Street_Fighter_EN_2000x3000.png/154x231.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Street Fighter</strong><span class="release-date">$9.99 rental · Apple TV Store</span><span class="release-date">Dec 1, 2026</span></span>
+            <span><strong>Street Fighter</strong><span class="release-date movie-card-offer">$9.99 rental · Apple TV Store</span><span class="release-date movie-card-date">Dec 1, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Street Fighter, 0 out of 2">
@@ -306,7 +315,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://is1-ssl.mzstatic.com/image/thumb/Video221/v4/0c/2c/22/0c2c2234-caef-ebc2-6a3a-5b6de46530b0/Wicker_MGM_Poster_2000x3000.jpg/154x231.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Wicker</strong><span class="release-date">$9.99 rental · Apple TV Store</span><span class="release-date">Nov 24, 2026</span></span>
+            <span><strong>Wicker</strong><span class="release-date movie-card-offer">$9.99 rental · Apple TV Store</span><span class="release-date movie-card-date">Nov 24, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Wicker, 0 out of 2">
@@ -321,7 +330,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/356577653/s166/the-adventures-of-cliff-booth.jpg" alt="" loading="eager" decoding="async"></span>
-            <span><strong>The Further Mis-Adventures of Cliff Booth</strong><span class="release-date">Stream on Netflix</span><span class="release-date">Dec 23, 2026</span></span>
+            <span><strong>The Further Mis-Adventures of Cliff Booth</strong><span class="release-date movie-card-offer">Stream on Netflix</span><span class="release-date movie-card-date">Dec 23, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Further Mis-Adventures of Cliff Booth, 0 out of 2">
@@ -337,7 +346,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/346361087/s166/heart-of-the-beast.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Heart of the Beast</strong><span class="release-date">Stream on Paramount+</span><span class="release-date">Dec 24, 2026</span></span>
+            <span><strong>Heart of the Beast</strong><span class="release-date movie-card-offer">Stream on Paramount+</span><span class="release-date movie-card-date">Dec 24, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Heart of the Beast, 0 out of 2">
@@ -353,7 +362,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/345465159/s166/ray-gunn.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Ray Gunn</strong><span class="release-date">Stream on Netflix</span><span class="release-date">Dec 18, 2026</span></span>
+            <span><strong>Ray Gunn</strong><span class="release-date movie-card-offer">Stream on Netflix</span><span class="release-date movie-card-date">Dec 18, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Ray Gunn, 0 out of 2">
@@ -369,7 +378,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="" data-ics="">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/345870288/s166/spa-weekend.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Spa Weekend</strong><span class="release-date">Stream on Peacock</span><span class="release-date">Dec 25, 2026</span></span>
+            <span><strong>Spa Weekend</strong><span class="release-date movie-card-offer">Stream on Peacock</span><span class="release-date movie-card-date">Dec 25, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Spa Weekend, 0 out of 2">
@@ -385,7 +394,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=The+Take+streaming+on+Netflix&amp;dates=20270115%2F20270116&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/at-home-the-take-stream.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/1ra8PqdnBCdYC2Cq5thIDaXJl2a.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>The Take</strong><span class="release-date">Stream on Netflix</span><span class="release-date">Jan 15, 2027</span></span>
+            <span><strong>The Take</strong><span class="release-date movie-card-offer">Stream on Netflix</span><span class="release-date movie-card-date">Jan 15, 2027</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Take, 0 out of 2">
@@ -404,7 +413,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Ink+streaming+on+Netflix&amp;dates=20270108%2F20270109&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/at-home-ink-stream.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/353607942/s166/ink-2026.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Ink</strong><span class="release-date">Stream on Netflix</span><span class="release-date">Jan 8, 2027</span></span>
+            <span><strong>Ink</strong><span class="release-date movie-card-offer">Stream on Netflix</span><span class="release-date movie-card-date">Jan 8, 2027</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Ink, 0 out of 2">
@@ -423,7 +432,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Primetime+streaming+on+HBO+Max&amp;dates=20270129%2F20270130&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/at-home-primetime-stream.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://a24films.com/_next/image?url=https%3A%2F%2Fapi-asset-production.s3.amazonaws.com%2Fmedia%2Fimages%2Ftheatrical_poster_Primetime.jpg&amp;w=384&amp;q=75" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Primetime</strong><span class="release-date">Stream on HBO Max</span><span class="release-date">Jan 29, 2027</span></span>
+            <span><strong>Primetime</strong><span class="release-date movie-card-offer">Stream on HBO Max</span><span class="release-date movie-card-date">Jan 29, 2027</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Primetime, 0 out of 2">
@@ -441,7 +450,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Digger+available+to+rent&amp;dates=20261229%2F20261230&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/at-home-digger-rent.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://images.justwatch.com/poster/340314707/s166/digger-2026.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Digger</strong><span class="release-date">Prime Video · Rental price TBA</span><span class="release-date">Dec 29, 2026</span></span>
+            <span><strong>Digger</strong><span class="release-date movie-card-offer">Prime Video · Rental price TBA</span><span class="release-date movie-card-date">Dec 29, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Digger, 0 out of 2">
@@ -460,7 +469,7 @@ dialog::backdrop { background: #080706b8; }
             data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Focker+In-Law+available+to+rent&amp;dates=20261229%2F20261230&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/at-home-focker-in-law-rent.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Focker In-Law</strong><span class="release-date">Digital stores · Rental price TBA</span><span class="release-date">Dec 29, 2026</span></span>
+            <span><strong>Focker In-Law</strong><span class="release-date movie-card-offer">Digital stores · Rental price TBA</span><span class="release-date movie-card-date">Dec 29, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Focker In-Law, 0 out of 2">
@@ -518,25 +527,27 @@ dialog::backdrop { background: #080706b8; }
       </div>
     </div>
   </dialog>
-  <!-- OTHER RELEASES -->
+  <!-- PAGE TEMPLATES -->
   <script>
 "use strict";
 
 const results = document.querySelector("#results");
-const movieList = document.querySelector("#movies");
-const otherReleases = document.querySelector("#other-releases")?.content;
-const theatricalCards = movieList
-  ? [...movieList.children, ...otherReleases.children].sort((first, second) => first.dataset.feedOrder - second.dataset.feedOrder)
-  : [];
+const theaterLists = [...results.querySelectorAll("[data-releases]")];
+const theatricalCards = theaterLists.flatMap(list => [...list.children])
+  .sort((first, second) => first.dataset.feedOrder - second.dataset.feedOrder);
+const savedList = document.querySelector("#saved-movies");
+const savedCardTemplate = document.querySelector("#saved-card")?.content.firstElementChild;
+const savedCatalog = [...(document.querySelector("#saved-catalog")?.content.children ?? [])];
+const availableCalendars = new Set(savedCatalog.map(card => card.dataset.ics).filter(Boolean));
 const searchBar = document.querySelector("#movie-search");
 const searchToggle = document.querySelector("#search-toggle");
 const query = document.querySelector("#query");
 const searchCount = document.querySelector("#search-count");
-const noReleases = document.querySelector("#no-releases");
 const noMatches = document.querySelector("#empty");
 const detailDialog = document.querySelector("#movie-detail");
 const detailActions = document.querySelector("#detail-quick-actions");
 const calendarDialog = document.querySelector("#calendar-dialog");
+const calendarSettings = document.querySelector("#calendar-settings");
 const calendarOptions = [...calendarDialog.querySelectorAll("[data-method]")];
 const calendarKey = "movie-chase.calendar";
 const ratingPrefix = "movie-chase.rating.";
@@ -598,27 +609,41 @@ function localDate() {
 }
 
 function updateReleases(today) {
-  const pageCards = theatricalCards.filter(card => {
+  const groups = { current: [], upcoming: [] };
+  for (const card of theatricalCards) {
     const date = card.dataset.releaseDate;
     const group = date && date <= today ? "current" : "upcoming";
-    return group === movieList.dataset.releases;
-  });
-  if (pageCards.length !== movieList.children.length ||
-      pageCards.some(card => card.parentElement !== movieList)) {
-    movieList.replaceChildren(...pageCards);
+    groups[group].push(card);
+  }
+  for (const list of theaterLists) {
+    const cards = groups[list.dataset.releases];
+    if (cards.length !== list.children.length || cards.some((card, index) => list.children[index] !== card)) {
+      list.replaceChildren(...cards);
+    }
   }
   filterTrailers();
 }
 
+function updateReminder(card, today) {
+  if (card.hasAttribute("data-future-reminder")) {
+    const date = card.dataset.releaseDate;
+    card.querySelector('[data-action="calendar"]').hidden = Boolean(date && date <= today);
+  }
+}
+
 function updatePage() {
   const today = localDate();
-  if (movieList) updateReleases(today);
+  if (theaterLists.length) updateReleases(today);
+  if (savedList) {
+    upgradeLegacyRatings(savedCatalog);
+    updateSavedMovies();
+    return;
+  }
+  upgradeLegacyRatings(results.querySelectorAll(".movie"));
   for (const card of results.querySelectorAll(".movie")) {
     const image = card.querySelector("img");
     if (image?.complete && !image.naturalWidth) image.hidden = true;
-    if (card.hasAttribute("data-future-reminder")) {
-      card.querySelector('[data-action="calendar"]').hidden = card.dataset.releaseDate <= today;
-    }
+    updateReminder(card, today);
     refreshRating(card);
   }
 }
@@ -626,24 +651,147 @@ function updatePage() {
 function filterTrailers() {
   const term = searchText(query.value.trim());
   let count = 0;
-  for (const card of movieList.children) {
+  for (const card of theatricalCards) {
     card.hidden = !searchText(card.dataset.title).includes(term);
     if (!card.hidden) count += 1;
   }
-  movieList.hidden = count === 0;
-  noReleases.hidden = movieList.children.length > 0 || Boolean(term);
+  for (const list of theaterLists) {
+    list.hidden = ![...list.children].some(card => !card.hidden);
+    list.nextElementSibling.hidden = list.children.length > 0;
+    list.closest("section").hidden = Boolean(term && list.hidden);
+  }
   searchCount.hidden = !term;
-  searchCount.textContent = term ? `${count} of ${movieList.children.length} movies` : "";
+  searchCount.textContent = term ? `${count} of ${theatricalCards.length} movies` : "";
   noMatches.hidden = !term || count > 0;
 }
 
-function ratingFor(card) {
-  const score = Number(readSetting(ratingPrefix + card.id));
-  return score === 1 || score === 2 ? score : 0;
+function readRating(id) {
+  let record;
+  try {
+    record = JSON.parse(readSetting(ratingPrefix + id));
+  } catch {
+    return { score: 0 };
+  }
+  if (record === 1 || record === 2) return { score: record };
+  if (record?.score === 1 || record?.score === 2) return record;
+  return { score: 0 };
+}
+
+function movieSnapshot(card) {
+  const { title, description, date, releaseDate, offer, trailer, watch, watchLabel, google, ics } = card.dataset;
+  const poster = card.querySelector(".poster img")?.getAttribute("src") ?? "";
+  return { title, description, date, releaseDate, offer, trailer, watch, watchLabel, poster, google, ics };
+}
+
+function upgradeLegacyRatings(cards) {
+  for (const card of cards) {
+    const { score, movie } = readRating(card.id);
+    if (score && !movie?.title) {
+      writeSetting(ratingPrefix + card.id, JSON.stringify({ score, movie: movieSnapshot(card), savedAt: 0 }));
+    }
+  }
+}
+
+function savedRatings() {
+  const keys = new Set(storageFallback.keys());
+  try {
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (key) keys.add(key);
+    }
+  } catch {
+    // Ratings still work in memory when this browser blocks local storage.
+  }
+  const ratings = [];
+  for (const key of keys) {
+    if (!key.startsWith(ratingPrefix)) continue;
+    const id = key.slice(ratingPrefix.length);
+    const rating = readRating(id);
+    if (rating.score && typeof rating.movie?.title === "string" && rating.movie.title) {
+      ratings.push({ ...rating, id });
+    }
+  }
+  return ratings.sort((first, second) =>
+    (second.savedAt || 0) - (first.savedAt || 0) || first.movie.title.localeCompare(second.movie.title));
+}
+
+function savedWebURL(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && !url.username && !url.password) return url.href;
+  } catch {
+    // A saved movie may have no URL for this action.
+  }
+  return "";
+}
+
+function makeSavedCard({ id, movie, savedAt }) {
+  const card = savedCardTemplate.cloneNode(true);
+  card.id = id;
+  card.dataset.savedAt = savedAt || 0;
+  for (const field of ["title", "description", "date", "releaseDate", "offer", "watchLabel"]) {
+    card.dataset[field] = typeof movie[field] === "string" ? movie[field] : "";
+  }
+  for (const field of ["trailer", "watch", "google"]) {
+    card.dataset[field] = savedWebURL(movie[field]);
+  }
+  card.querySelector(".movie-info strong").textContent = card.dataset.title;
+  card.querySelector(".movie-card-date").textContent = card.dataset.date;
+  const offer = card.querySelector(".movie-card-offer");
+  offer.textContent = card.dataset.offer;
+  offer.hidden = !card.dataset.offer;
+  const poster = savedWebURL(movie.poster);
+  if (poster) {
+    const image = document.createElement("img");
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.src = poster;
+    card.querySelector(".poster").append(image);
+  }
+  const calendar = card.querySelector('[data-action="calendar"]');
+  if (availableCalendars.has(movie.ics) && card.dataset.releaseDate && card.dataset.google) {
+    card.dataset.ics = movie.ics;
+    card.setAttribute("data-future-reminder", "");
+    calendar.disabled = false;
+    calendar.setAttribute("aria-label", `Add ${card.dataset.title} to calendar`);
+  } else {
+    card.removeAttribute("data-future-reminder");
+    calendar.remove();
+  }
+  card.querySelector('[data-action="remove"]').setAttribute("aria-label", `Remove ${card.dataset.title} from Saved`);
+  return card;
+}
+
+function updateSavedMovies() {
+  const existing = new Map([...savedList.children].map(card => [card.id, card]));
+  const cards = savedRatings().map(rating => {
+    const card = existing.get(rating.id);
+    return card?.dataset.savedAt === String(rating.savedAt || 0) ? card : makeSavedCard(rating);
+  });
+  const removedDetail = detailDialog.open && !cards.includes(detailCard);
+  const focusedCard = document.activeElement?.closest(".movie");
+  if (removedDetail) detailDialog.close();
+  if (cards.length !== existing.size || cards.some((card, index) => card !== savedList.children[index])) {
+    savedList.replaceChildren(...cards);
+  }
+  const today = localDate();
+  for (const card of cards) {
+    updateReminder(card, today);
+    refreshRating(card);
+  }
+  savedList.hidden = cards.length === 0;
+  document.querySelector("#no-saved-movies").hidden = cards.length > 0;
+  calendarSettings.hidden = !cards.some(card =>
+    card.hasAttribute("data-future-reminder") && card.dataset.releaseDate > today);
+  if (removedDetail || (focusedCard && !cards.includes(focusedCard))) {
+    const next = savedList.querySelector('[data-action="rate"]') || document.querySelector("#release-title");
+    next.focus();
+  }
 }
 
 function refreshRating(card) {
-  const score = ratingFor(card);
+  const { score } = readRating(card.id);
   const buttons = [card.querySelector('[data-action="rate"]')];
   if (detailCard === card && detailDialog.open) {
     buttons.push(detailActions.querySelector('[data-action="rate"]'));
@@ -656,11 +804,23 @@ function refreshRating(card) {
 }
 
 function cycleRating(card) {
-  const next = (ratingFor(card) + 1) % 3;
-  if (!writeSetting(ratingPrefix + card.id, String(next))) {
+  const rating = readRating(card.id);
+  setRating(card, (rating.score + 1) % 3, rating);
+}
+
+function setRating(card, next, previous) {
+  const value = next ? JSON.stringify({
+    score: next,
+    movie: previous.movie?.title ? previous.movie : movieSnapshot(card),
+    savedAt: previous.savedAt ?? Date.now()
+  }) : "0";
+  const stored = writeSetting(ratingPrefix + card.id, value);
+  if (!stored) {
     announce("This browser can remember ratings for this visit.");
   }
-  refreshRating(card);
+  if (savedList) updateSavedMovies();
+  else refreshRating(card);
+  return stored;
 }
 
 function showMovie(card) {
@@ -678,9 +838,7 @@ function showMovie(card) {
     if (url) link.href = url;
     else link.removeAttribute("href");
   }
-  if (card.hasAttribute("data-future-reminder")) {
-    card.querySelector('[data-action="calendar"]').hidden = card.dataset.releaseDate <= localDate();
-  }
+  updateReminder(card, localDate());
   detailActions.replaceChildren(...card.querySelector(".movie-actions").cloneNode(true).children);
   detailDialog.showModal();
 }
@@ -722,6 +880,9 @@ function movieAction(event, card) {
   if (!button || !card || button.disabled) return;
   if (button.dataset.action === "detail") showMovie(card);
   if (button.dataset.action === "rate") cycleRating(card);
+  if (button.dataset.action === "remove" && savedList && setRating(card, 0)) {
+    announce(`${card.dataset.title} removed from Saved.`);
+  }
   if (button.dataset.action === "calendar" && card.dataset.ics &&
       (!card.hasAttribute("data-future-reminder") || card.dataset.releaseDate > localDate())) {
     const method = calendarMethod();
@@ -746,7 +907,7 @@ results.addEventListener("error", event => {
   if (event.target instanceof HTMLImageElement) event.target.hidden = true;
 }, true);
 detailActions.addEventListener("click", event => movieAction(event, detailCard));
-document.querySelector("#calendar-settings").addEventListener("click", () => chooseCalendar(null));
+calendarSettings.addEventListener("click", () => chooseCalendar(null));
 document.querySelectorAll("[data-close]").forEach(button => {
   button.addEventListener("click", () => button.closest("dialog").close());
 });
@@ -762,7 +923,8 @@ calendarDialog.addEventListener("click", event => {
 });
 window.addEventListener("storage", event => {
   if (event.key === null || event.key.startsWith(ratingPrefix)) {
-    for (const card of results.querySelectorAll(".movie")) refreshRating(card);
+    if (savedList) updateSavedMovies();
+    else for (const card of results.querySelectorAll(".movie")) refreshRating(card);
   }
 });
 window.addEventListener("pageshow", event => {

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Discover popular trailers for current theatrical releases.">
-  <title>Movie Chase | Current releases</title>
+  <meta name="description" content="Find current and upcoming theatrical releases, watch trailers, and set release-day reminders.">
+  <title>Movie Chase | In theaters</title>
   <style>
 :root {
   color-scheme: dark;
@@ -60,8 +60,8 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .button:hover:not(:disabled) { border-color: #997456; }
 .button:disabled { opacity: .5; cursor: default; }
 .button.rated { color: var(--accent); background: var(--selected); border-color: #765741; }
-.release-nav { display: flex; gap: 6px; max-width: 27rem; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
-.release-nav a { display: grid; flex: 1; place-items: center; min-height: 44px; padding: 0 clamp(6px, 2vw, 12px); border: 1px solid transparent; border-radius: 7px; color: var(--muted); font-weight: 650; text-decoration: none; white-space: nowrap; }
+.release-nav { display: flex; gap: 6px; max-width: 30rem; margin-bottom: 18px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); }
+.release-nav a { display: grid; flex: 1; place-items: center; min-height: 44px; padding: 0 clamp(4px, 1.3vw, 12px); border: 1px solid transparent; border-radius: 7px; color: var(--muted); font-weight: 650; text-decoration: none; white-space: nowrap; }
 .release-nav a:hover { color: var(--text); border-color: var(--line); }
 .release-nav a[aria-current="page"] { color: var(--accent); background: var(--selected); border-color: #765741; }
 .release-intro { margin-bottom: 18px; color: var(--muted); line-height: 1.48; text-wrap: pretty; }
@@ -69,7 +69,8 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .search input { width: 100%; min-width: 0; min-height: 46px; outline: none; border: 0; color: var(--text); background: transparent; }
 .search input::placeholder { color: var(--muted); }
-#release-title { margin-bottom: 10px; font-size: clamp(1.1rem, 2.5vw, 1.38rem); line-height: 1.2; }
+#release-title, .theatrical-heading { margin-bottom: 10px; font-size: clamp(1.1rem, 2.5vw, 1.38rem); line-height: 1.2; }
+.theatrical-window:not([hidden]) + .theatrical-window { margin-top: 28px; }
 .search-count, footer { color: var(--muted); font-size: .82rem; }
 .search-count { margin-bottom: 12px; }
 
@@ -120,6 +121,15 @@ dialog::backdrop { background: #080706b8; }
   .movie-actions .button { padding: 0 6px; }
   #calendar-dialog { margin-bottom: max(12px, env(safe-area-inset-bottom)); }
 }
+@media (max-width: 380px) {
+  .release-nav { gap: 3px; }
+  .release-nav a { font-size: .875rem; }
+  #saved-movies .movie-actions:has([data-action="calendar"]:not([hidden])) {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+  }
+  #saved-movies .movie-actions [data-action="remove"] { grid-column: 1 / -1; }
+}
 </style>
 </head>
 <body>
@@ -150,19 +160,18 @@ dialog::backdrop { background: #080706b8; }
             <svg aria-hidden="true"><use href="#search-icon"/></svg>
             <span aria-hidden="true" hidden>×</span>
           </button>
-          <button class="button" id="calendar-settings" type="button" aria-label="Calendar settings" aria-haspopup="dialog" hidden>
+          <button class="button" id="calendar-settings" type="button" aria-label="Calendar settings" aria-haspopup="dialog">
             <svg aria-hidden="true"><use href="#settings"/></svg>
           </button>
         </div>
       </div>
     </header>
 
-    <nav class="release-nav" aria-label="Releases">
-      <a href="index.html" aria-current="page">Current</a>
-      <a href="upcoming.html">Upcoming</a>
+    <nav class="release-nav" aria-label="Movie lists">
+      <a href="index.html" aria-current="page">In theaters</a>
       <a href="streaming.html" data-nav="streaming">At home</a>
+      <a href="saved.html" data-nav="saved">Saved</a>
     </nav>
-    <p class="release-intro" hidden>Watching previews at the theater? Set a reminder for the movies you want to see.</p>
 
     <label class="search" id="movie-search" hidden>
       <svg aria-hidden="true"><use href="#search-icon"/></svg>
@@ -171,194 +180,524 @@ dialog::backdrop { background: #080706b8; }
     </label>
 
     <div id="results">
-      <section aria-labelledby="release-title">
-  <h2 id="release-title">Current releases</h2>
-  <p class="search-count" id="search-count" role="status" hidden></p>
-  <ol class="movies" id="movies" data-releases="current" role="list" aria-labelledby="release-title">
-            <li class="movie" id="avengers-doomsday" data-feed-order="0" data-release-date="2026-12-18"
+      <p class="search-count" id="search-count" role="status" hidden></p>
+<section class="theatrical-window" aria-labelledby="current-title">
+  <h2 class="theatrical-heading" id="current-title">Current releases</h2>
+  <ol class="movies" data-releases="current" role="list" aria-labelledby="current-title">
+            <li class="movie" id="avengers-doomsday" data-feed-order="0" data-release-date="2026-12-18" data-future-reminder
             data-title="Avengers: Doomsday" data-description="Heroes from across the Marvel multiverse unite as Doctor Doom threatens their worlds."
             data-trailer="https://www.youtube.com/watch?v=Wb8Tq_HD4E8" data-date="Dec 18, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Avengers%3A+Doomsday+in+theaters&amp;dates=20261218%2F20261219&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/avengers-doomsday.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/jzPwsojjFStf5lR5Nm07w2hH56G.jpg" alt="" loading="eager" decoding="async"></span>
-            <span><strong>Avengers: Doomsday</strong><span class="release-date">Dec 18, 2026</span></span>
+            <span><strong>Avengers: Doomsday</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 18, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Avengers: Doomsday, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Avengers: Doomsday to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
-        <li class="movie" id="dune-part-three" data-feed-order="1" data-release-date="2026-12-18"
+        <li class="movie" id="dune-part-three" data-feed-order="1" data-release-date="2026-12-18" data-future-reminder
             data-title="Dune: Part Three" data-description="Now an emperor, Paul Atreides faces the consequences of his rise as former allies and new enemies challenge his rule."
             data-trailer="https://www.dunemovie.com/trailer/" data-date="Dec 18, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Dune%3A+Part+Three+in+theaters&amp;dates=20261218%2F20261219&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/dune-part-three.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg" alt="" loading="eager" decoding="async"></span>
-            <span><strong>Dune: Part Three</strong><span class="release-date">Dec 18, 2026</span></span>
+            <span><strong>Dune: Part Three</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 18, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Dune: Part Three, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Dune: Part Three to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
-        <li class="movie" id="the-angry-birds-movie-3" data-feed-order="2" data-release-date="2026-12-23"
+        <li class="movie" id="the-angry-birds-movie-3" data-feed-order="2" data-release-date="2026-12-23" data-future-reminder
             data-title="The Angry Birds Movie 3" data-description="Red faces his biggest challenge yet when he has to figure out fatherhood while trying to save the world."
             data-trailer="https://www.youtube.com/watch?v=a9DB_aUMzME" data-date="Dec 23, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=The+Angry+Birds+Movie+3+in+theaters&amp;dates=20261223%2F20261224&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/the-angry-birds-movie-3.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xyml31x5gu23tOMIFJ43XO4aTD6.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>The Angry Birds Movie 3</strong><span class="release-date">Dec 23, 2026</span></span>
+            <span><strong>The Angry Birds Movie 3</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 23, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Angry Birds Movie 3, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add The Angry Birds Movie 3 to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
-        <li class="movie" id="the-hunger-games-sunrise-on-the-reaping" data-feed-order="3" data-release-date="2026-11-20"
+        <li class="movie" id="the-hunger-games-sunrise-on-the-reaping" data-feed-order="3" data-release-date="2026-11-20" data-future-reminder
             data-title="The Hunger Games: Sunrise on the Reaping" data-description="A teenage Haymitch Abernathy enters the Second Quarter Quell and forms an unexpected alliance with another District 12 tribute."
             data-trailer="https://www.youtube.com/watch?v=fS35YSjopjE" data-date="Nov 20, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=The+Hunger+Games%3A+Sunrise+on+the+Reaping+in+theaters&amp;dates=20261120%2F20261121&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/the-hunger-games-sunrise-on-the-reaping.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/5ffVOGY3x3Sn3jovzvycJeizpks.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>The Hunger Games: Sunrise on the Reaping</strong><span class="release-date">Nov 20, 2026</span></span>
+            <span><strong>The Hunger Games: Sunrise on the Reaping</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Nov 20, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Hunger Games: Sunrise on the Reaping, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add The Hunger Games: Sunrise on the Reaping to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
-        <li class="movie" id="ebenezer" data-feed-order="4" data-release-date="2026-11-13"
+        <li class="movie" id="ebenezer" data-feed-order="4" data-release-date="2026-11-13" data-future-reminder
             data-title="Ebenezer" data-description="In Ti West’s take on A Christmas Carol, three ghostly visitors give Ebenezer Scrooge a chance to reckon with the life he has led."
             data-trailer="https://www.paramountplus.com/movies/trailer/video/ALVE01M64DD0AQE72V85W6JRRRCWM3/" data-date="Nov 13, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Ebenezer+in+theaters&amp;dates=20261113%2F20261114&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/ebenezer.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/dW6CyAIlQTsvdJ3bLrCxY2SSchn.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Ebenezer</strong><span class="release-date">Nov 13, 2026</span></span>
+            <span><strong>Ebenezer</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Nov 13, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Ebenezer, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Ebenezer to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
-        <li class="movie" id="hexed" data-feed-order="5" data-release-date="2026-11-25"
+        <li class="movie" id="hexed" data-feed-order="5" data-release-date="2026-11-25" data-future-reminder
             data-title="Hexed" data-description="Teenager Billie discovers she has magical powers and travels with her mother to a realm of witches, where they uncover a family secret."
             data-trailer="https://www.youtube.com/watch?v=KXO21xZdUaM" data-date="Nov 25, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Hexed+in+theaters&amp;dates=20261125%2F20261126&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/hexed.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Hexed</strong><span class="release-date">Nov 25, 2026</span></span>
+            <span><strong>Hexed</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Nov 25, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Hexed, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Hexed to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
-        <li class="movie" id="focker-in-law" data-feed-order="6" data-release-date="2026-11-25"
+        <li class="movie" id="focker-in-law" data-feed-order="6" data-release-date="2026-11-25" data-future-reminder
             data-title="Focker In-Law" data-description="Greg Focker finds himself on the other side of the family introduction when his son brings home a future spouse."
             data-trailer="https://www.universalpictures.com/movies/focker-in-law/home/" data-date="Nov 25, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Focker+In-Law+in+theaters&amp;dates=20261125%2F20261126&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/focker-in-law.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Focker In-Law</strong><span class="release-date">Nov 25, 2026</span></span>
+            <span><strong>Focker In-Law</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Nov 25, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Focker In-Law, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Focker In-Law to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
-        <li class="movie" id="zero-a-d-the-birth-of-christ" data-feed-order="7" data-release-date="2026-12-11"
+        <li class="movie" id="zero-a-d-the-birth-of-christ" data-feed-order="7" data-release-date="2026-12-11" data-future-reminder
             data-title="Zero A.D.: The Birth of Christ" data-description="Mary fights to protect her newborn son as King Herod tries to stamp out a prophecy that threatens his reign."
             data-trailer="https://www.youtube.com/watch?v=lRF1Etsd4wo" data-date="Dec 11, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Zero+A.D.%3A+The+Birth+of+Christ+in+theaters&amp;dates=20261211%2F20261212&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/zero-a-d-the-birth-of-christ.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/dUeEofJFpp04OjRr2hatZGCFrlR.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Zero A.D.: The Birth of Christ</strong><span class="release-date">Dec 11, 2026</span></span>
+            <span><strong>Zero A.D.: The Birth of Christ</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 11, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Zero A.D.: The Birth of Christ, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Zero A.D.: The Birth of Christ to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
-        <li class="movie" id="jumanji-open-world" data-feed-order="9" data-release-date="2026-12-25"
+        <li class="movie" id="jumanji-open-world" data-feed-order="9" data-release-date="2026-12-25" data-future-reminder
             data-title="Jumanji: Open World" data-description="The Jumanji players reunite when the game breaks out of its console and sends its dangers into their world."
             data-trailer="https://www.youtube.com/watch?v=SLiWA0DIMQw" data-date="Dec 25, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Jumanji%3A+Open+World+in+theaters&amp;dates=20261225%2F20261226&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/jumanji-open-world.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Jumanji: Open World</strong><span class="release-date">Dec 25, 2026</span></span>
+            <span><strong>Jumanji: Open World</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 25, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Jumanji: Open World, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Jumanji: Open World to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
-        <li class="movie" id="mr-irrelevant" data-feed-order="11" data-release-date="2026-12-25"
+        <li class="movie" id="mr-irrelevant" data-feed-order="11" data-release-date="2026-12-25" data-future-reminder
             data-title="Mr. Irrelevant" data-description="John Tuggle, the last pick in the 1983 NFL Draft, fights to earn a place with the New York Giants in this true-story sports drama."
             data-trailer="https://www.youtube.com/watch?v=JekP9UleNaQ" data-date="Dec 25, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Mr.+Irrelevant+in+theaters&amp;dates=20261225%2F20261226&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/mr-irrelevant.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Mr. Irrelevant</strong><span class="release-date">Dec 25, 2026</span></span>
+            <span><strong>Mr. Irrelevant</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 25, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Mr. Irrelevant, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Mr. Irrelevant to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
-        <li class="movie" id="werwulf" data-feed-order="17" data-release-date="2026-12-25"
+        <li class="movie" id="werwulf" data-feed-order="17" data-release-date="2026-12-25" data-future-reminder
             data-title="Werwulf" data-description="In medieval England, a man cursed to become a werewolf with each full moon faces a hunt that threatens the people closest to him."
             data-trailer="https://www.youtube.com/watch?v=CL1EFACsWag" data-date="Dec 25, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Werwulf+in+theaters&amp;dates=20261225%2F20261226&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/werwulf.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Werwulf</strong><span class="release-date">Dec 25, 2026</span></span>
+            <span><strong>Werwulf</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 25, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Werwulf, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Werwulf to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
-        <li class="movie" id="artificial" data-feed-order="20" data-release-date="2026-12-25"
+        <li class="movie" id="artificial" data-feed-order="20" data-release-date="2026-12-25" data-future-reminder
             data-title="Artificial" data-description="As OpenAI’s influence grows, Sam Altman and Ilya Sutskever find themselves on opposite sides of a boardroom fight over the company’s future."
             data-trailer="https://www.youtube.com/watch?v=ufeJbTNq-BI" data-date="Dec 25, 2026"
             data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Artificial+in+theaters&amp;dates=20261225%2F20261226&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/artificial.ics">
           <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Artificial</strong><span class="release-date">Dec 25, 2026</span></span>
+            <span><strong>Artificial</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 25, 2026</span></span>
           </button>
           <div class="movie-actions">
             <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Artificial, 0 out of 2">
               <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
             </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Artificial to calendar" hidden>
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
           </div>
         </li>
   </ol>
-  <p class="empty" id="no-releases" hidden>No current releases in this snapshot.</p>
-  <p class="empty" id="empty" hidden>No matches. Try a few letters from the title.</p>
+  <p class="empty" hidden>No current releases in this snapshot.</p>
 </section>
+<section class="theatrical-window" id="coming-soon" aria-labelledby="coming-soon-title">
+  <h2 class="theatrical-heading" id="coming-soon-title">Coming soon</h2>
+  <ol class="movies" data-releases="upcoming" role="list" aria-labelledby="coming-soon-title">
+            <li class="movie" id="the-exorcist-martyrs" data-feed-order="8" data-release-date="2027-03-12" data-future-reminder
+            data-title="The Exorcist: Martyrs" data-description="A New York detective investigating a string of murders confronts a presence that threatens her son."
+            data-trailer="https://www.youtube.com/watch?v=G13U9iQGa0g" data-date="Mar 12, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=The+Exorcist%3A+Martyrs+in+theaters&amp;dates=20270312%2F20270313&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/the-exorcist-martyrs.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/po4sBLwLy5gFmJaVWumsOf3KU5a.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>The Exorcist: Martyrs</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Mar 12, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Exorcist: Martyrs, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add The Exorcist: Martyrs to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="the-lord-of-the-rings-the-hunt-for-gollum" data-feed-order="10" data-release-date="2027-12-17" data-future-reminder
+            data-title="The Lord of the Rings: The Hunt for Gollum" data-description="Aragorn and Gandalf seek Gollum as they piece together what he knows about the One Ring."
+            data-trailer="https://www.youtube.com/watch?v=xzusELQ8lJU" data-date="Dec 17, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=The+Lord+of+the+Rings%3A+The+Hunt+for+Gollum+in+theaters&amp;dates=20271217%2F20271218&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/the-lord-of-the-rings-the-hunt-for-gollum.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xXZdyOcQtCmivHyAY5OOdxDoWAs.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>The Lord of the Rings: The Hunt for Gollum</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 17, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Lord of the Rings: The Hunt for Gollum, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add The Lord of the Rings: The Hunt for Gollum to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="sonic-the-hedgehog-4" data-feed-order="12" data-release-date="2027-03-19" data-future-reminder
+            data-title="Sonic the Hedgehog 4" data-description="When Amy warns that Dr. Robotnik is back, Sonic and his friends race through time to stop him and Metal Sonic."
+            data-trailer="https://www.youtube.com/watch?v=lbnbHkpQRPw" data-date="Mar 19, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Sonic+the+Hedgehog+4+in+theaters&amp;dates=20270319%2F20270320&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/sonic-the-hedgehog-4.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/fszzCq8FHAw0Z5aTu9EuRtcpDuP.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>Sonic the Hedgehog 4</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Mar 19, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Sonic the Hedgehog 4, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Sonic the Hedgehog 4 to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="godzilla-x-kong-supernova" data-feed-order="13" data-release-date="2027-03-26" data-future-reminder
+            data-title="Godzilla x Kong: Supernova" data-description="Crystalline meteors bring a new threat to Earth, drawing a rookie Monarch employee, Godzilla and Kong into a fight with cosmic stakes."
+            data-trailer="https://www.youtube.com/watch?v=7-H5jiGZeTM" data-date="Mar 26, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Godzilla+x+Kong%3A+Supernova+in+theaters&amp;dates=20270326%2F20270327&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/godzilla-x-kong-supernova.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/te3tfcwTadbDU3sCo72fBbOgbtH.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>Godzilla x Kong: Supernova</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Mar 26, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Godzilla x Kong: Supernova, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Godzilla x Kong: Supernova to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="how-to-train-your-dragon-2" data-feed-order="14" data-release-date="2027-05-21" data-future-reminder
+            data-title="How to Train Your Dragon 2" data-description="Hiccup and Toothless discover a hidden dragon sanctuary and meet Valka, Hiccup&#x27;s long-lost mother, as a conqueror threatens Berk."
+            data-trailer="https://www.youtube.com/watch?v=M34P44nuRRc" data-date="May 21, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=How+to+Train+Your+Dragon+2+in+theaters&amp;dates=20270521%2F20270522&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/how-to-train-your-dragon-2.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/cCWu39xB8P5SFRCaCxgkzmxy9jE.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>How to Train Your Dragon 2</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">May 21, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for How to Train Your Dragon 2, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add How to Train Your Dragon 2 to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="narnia-the-magician-s-nephew" data-feed-order="15" data-release-date="2027-02-12" data-future-reminder
+            data-title="Narnia: The Magician&#x27;s Nephew" data-description="Digory and Polly discover a way to travel between worlds and witness the creation of Narnia."
+            data-trailer="https://www.youtube.com/watch?v=rUDxKRL2MPU" data-date="Feb 12, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Narnia%3A+The+Magician%27s+Nephew+in+theaters&amp;dates=20270212%2F20270213&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/narnia-the-magician-s-nephew.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/DuNa7LRXtUKaokpMUYTQX77lE7.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>Narnia: The Magician&#x27;s Nephew</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Feb 12, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Narnia: The Magician&#x27;s Nephew, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Narnia: The Magician&#x27;s Nephew to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="spider-man-beyond-the-spider-verse" data-feed-order="16" data-release-date="2027-06-18" data-future-reminder
+            data-title="Spider-Man: Beyond the Spider-Verse" data-description="Hunted by the Spider Society, Miles Morales is stranded in a universe where another version of himself became the Prowler."
+            data-trailer="https://www.youtube.com/watch?v=pDFKv81BxFU" data-date="Jun 18, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Spider-Man%3A+Beyond+the+Spider-Verse+in+theaters&amp;dates=20270618%2F20270619&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/spider-man-beyond-the-spider-verse.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/jsMslDmt9Epo7Psq1JQph6Wukm3.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>Spider-Man: Beyond the Spider-Verse</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Jun 18, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Spider-Man: Beyond the Spider-Verse, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Spider-Man: Beyond the Spider-Verse to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="the-take" data-feed-order="18" data-release-date="2027-01-15" data-future-reminder
+            data-title="The Take" data-description="The plans of a bank guard, a teller and a master thief collide in a heist built on deception and double-crosses."
+            data-trailer="https://www.youtube.com/watch?v=XR0zx5NUu-I" data-date="Jan 15, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=The+Take+in+theaters&amp;dates=20270115%2F20270116&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/the-take.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/1ra8PqdnBCdYC2Cq5thIDaXJl2a.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>The Take</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Jan 15, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Take, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add The Take to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="star-wars-starfighter" data-feed-order="19" data-release-date="2027-05-28" data-future-reminder
+            data-title="Star Wars: Starfighter" data-description="Pilot Kade Auberon&#x27;s adventures take a new turn when a boy named Rone tracks him down with an urgent message from his mother."
+            data-trailer="https://www.youtube.com/watch?v=-2--8j4JRcI" data-date="May 28, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Star+Wars%3A+Starfighter+in+theaters&amp;dates=20270528%2F20270529&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/star-wars-starfighter.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/rUK3Q0MvGoUHmqh2ARsmyEWJGZZ.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>Star Wars: Starfighter</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">May 28, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Star Wars: Starfighter, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Star Wars: Starfighter to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="the-beekeeper-2" data-feed-order="21" data-release-date="2027-01-15" data-future-reminder
+            data-title="The Beekeeper 2" data-description="Former government assassin Adam Clay returns to settle old scores in the sequel starring Jason Statham."
+            data-trailer="https://www.youtube.com/watch?v=5HK3wimDxBI" data-date="Jan 15, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=The+Beekeeper+2+in+theaters&amp;dates=20270115%2F20270116&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/the-beekeeper-2.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xlutnD8qZkrZmaDVyzIRCJlrUPp.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>The Beekeeper 2</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Jan 15, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Beekeeper 2, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add The Beekeeper 2 to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="panic-carefully" data-feed-order="22" data-release-date="2027-04-09" data-future-reminder
+            data-title="Panic Carefully" data-description="Investigators pursue a masked criminal whose increasingly deadly attacks win him a growing following."
+            data-trailer="https://www.youtube.com/watch?v=sjLK-uc_axg" data-date="Apr 9, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Panic+Carefully+in+theaters&amp;dates=20270409%2F20270410&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/panic-carefully.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/lDUakE6o8tIjWfuu7QkqGGZNBi4.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>Panic Carefully</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Apr 9, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Panic Carefully, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Panic Carefully to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="children-of-blood-and-bone" data-feed-order="23" data-release-date="2027-01-15" data-future-reminder
+            data-title="Children of Blood and Bone" data-description="In the kingdom of Orïsha, Zélie sets out to restore magic to her people after it was taken from them."
+            data-trailer="https://www.youtube.com/watch?v=a20LtkPALYM" data-date="Jan 15, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Children+of+Blood+and+Bone+in+theaters&amp;dates=20270115%2F20270116&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/children-of-blood-and-bone.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/2Sh2uCJNwlaMxYqBO0Yu8Yd5DeE.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>Children of Blood and Bone</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Jan 15, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Children of Blood and Bone, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Children of Blood and Bone to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="slayground" data-feed-order="24" data-release-date="2027-01-29" data-future-reminder
+            data-title="Slayground" data-description="A haunted-house worker becomes a suspect after a killing spree at the Halloween attraction where he works."
+            data-trailer="https://www.youtube.com/watch?v=J1rximt1bEQ" data-date="Jan 29, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Slayground+in+theaters&amp;dates=20270129%2F20270130&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/slayground.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/tddu1x7RGU4GVWCsnGIeo7UHYL.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>Slayground</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Jan 29, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Slayground, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Slayground to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="varanasi" data-feed-order="25" data-release-date="2027-04-07" data-future-reminder
+            data-title="Vāranāsi" data-description="S. S. Rajamouli’s Telugu adventure follows Rudhra on a journey across continents and eras, mixing time travel with Hindu mythology."
+            data-trailer="https://www.youtube.com/watch?v=jDGETw3YAHc" data-date="Apr 7, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=V%C4%81ran%C4%81si+in+theaters&amp;dates=20270407%2F20270408&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/varanasi.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/bBl3z0bMqt9piOmLDzgbKR8RECJ.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>Vāranāsi</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Apr 7, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Vāranāsi, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Vāranāsi to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="karoshi" data-feed-order="26" data-release-date="2027-02-05" data-future-reminder
+            data-title="Karōshi" data-description="After an employee dies, an outsider infiltrates a powerful Manhattan corporation and exposes what lies beneath its polished image."
+            data-trailer="https://www.youtube.com/watch?v=kFaq56Xp_Z8" data-date="Feb 5, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Kar%C5%8Dshi+in+theaters&amp;dates=20270205%2F20270206&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/karoshi.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xOwetUoCyca3yYlqZ5rlElgXiTV.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>Karōshi</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Feb 5, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Karōshi, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Karōshi to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+        <li class="movie" id="spaceballs-the-new-one" data-feed-order="27" data-release-date="2027-04-23" data-future-reminder
+            data-title="Spaceballs: The New One" data-description="The sci-fi spoof returns with original cast members Rick Moranis, Daphne Zuniga and Bill Pullman alongside a new generation of characters."
+            data-trailer="https://www.youtube.com/watch?v=ykEF7XkoZUY" data-date="Apr 23, 2027"
+            data-offer="" data-watch="" data-watch-label=""
+            data-google="https://calendar.google.com/calendar/r/eventedit?action=TEMPLATE&amp;text=Spaceballs%3A+The+New+One+in+theaters&amp;dates=20270423%2F20270424&amp;details=Created+by+https%3A%2F%2Fchase-seibert.github.io%2Fmovie-chase-site%2F" data-ics="calendar/spaceballs-the-new-one.ics">
+          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
+            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xwwWL9qkjeTuxF3CfFtwY5UStIv.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span><strong>Spaceballs: The New One</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Apr 23, 2027</span></span>
+          </button>
+          <div class="movie-actions">
+            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Spaceballs: The New One, 0 out of 2">
+              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+            </button>
+            <button class="button" type="button" data-action="calendar" aria-label="Add Spaceballs: The New One to calendar">
+              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
+            </button>
+          </div>
+        </li>
+  </ol>
+  <p class="empty" hidden>No upcoming releases in this snapshot.</p>
+</section>
+<p class="empty" id="empty" hidden>No matches. Try a few letters from the title.</p>
 
     </div>
 
@@ -407,264 +746,27 @@ dialog::backdrop { background: #080706b8; }
       </div>
     </div>
   </dialog>
-  <template id="other-releases">        <li class="movie" id="the-exorcist-martyrs" data-feed-order="8" data-release-date="2027-03-12"
-            data-title="The Exorcist: Martyrs" data-description="A New York detective investigating a string of murders confronts a presence that threatens her son."
-            data-trailer="https://www.youtube.com/watch?v=G13U9iQGa0g" data-date="Mar 12, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/po4sBLwLy5gFmJaVWumsOf3KU5a.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>The Exorcist: Martyrs</strong><span class="release-date">Mar 12, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Exorcist: Martyrs, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="the-lord-of-the-rings-the-hunt-for-gollum" data-feed-order="10" data-release-date="2027-12-17"
-            data-title="The Lord of the Rings: The Hunt for Gollum" data-description="Aragorn and Gandalf seek Gollum as they piece together what he knows about the One Ring."
-            data-trailer="https://www.youtube.com/watch?v=xzusELQ8lJU" data-date="Dec 17, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xXZdyOcQtCmivHyAY5OOdxDoWAs.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>The Lord of the Rings: The Hunt for Gollum</strong><span class="release-date">Dec 17, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Lord of the Rings: The Hunt for Gollum, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="sonic-the-hedgehog-4" data-feed-order="12" data-release-date="2027-03-19"
-            data-title="Sonic the Hedgehog 4" data-description="When Amy warns that Dr. Robotnik is back, Sonic and his friends race through time to stop him and Metal Sonic."
-            data-trailer="https://www.youtube.com/watch?v=lbnbHkpQRPw" data-date="Mar 19, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/fszzCq8FHAw0Z5aTu9EuRtcpDuP.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Sonic the Hedgehog 4</strong><span class="release-date">Mar 19, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Sonic the Hedgehog 4, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="godzilla-x-kong-supernova" data-feed-order="13" data-release-date="2027-03-26"
-            data-title="Godzilla x Kong: Supernova" data-description="Crystalline meteors bring a new threat to Earth, drawing a rookie Monarch employee, Godzilla and Kong into a fight with cosmic stakes."
-            data-trailer="https://www.youtube.com/watch?v=7-H5jiGZeTM" data-date="Mar 26, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/te3tfcwTadbDU3sCo72fBbOgbtH.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Godzilla x Kong: Supernova</strong><span class="release-date">Mar 26, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Godzilla x Kong: Supernova, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="how-to-train-your-dragon-2" data-feed-order="14" data-release-date="2027-05-21"
-            data-title="How to Train Your Dragon 2" data-description="Hiccup and Toothless discover a hidden dragon sanctuary and meet Valka, Hiccup&#x27;s long-lost mother, as a conqueror threatens Berk."
-            data-trailer="https://www.youtube.com/watch?v=M34P44nuRRc" data-date="May 21, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/cCWu39xB8P5SFRCaCxgkzmxy9jE.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>How to Train Your Dragon 2</strong><span class="release-date">May 21, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for How to Train Your Dragon 2, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="narnia-the-magician-s-nephew" data-feed-order="15" data-release-date="2027-02-12"
-            data-title="Narnia: The Magician&#x27;s Nephew" data-description="Digory and Polly discover a way to travel between worlds and witness the creation of Narnia."
-            data-trailer="https://www.youtube.com/watch?v=rUDxKRL2MPU" data-date="Feb 12, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/DuNa7LRXtUKaokpMUYTQX77lE7.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Narnia: The Magician&#x27;s Nephew</strong><span class="release-date">Feb 12, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Narnia: The Magician&#x27;s Nephew, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="spider-man-beyond-the-spider-verse" data-feed-order="16" data-release-date="2027-06-18"
-            data-title="Spider-Man: Beyond the Spider-Verse" data-description="Hunted by the Spider Society, Miles Morales is stranded in a universe where another version of himself became the Prowler."
-            data-trailer="https://www.youtube.com/watch?v=pDFKv81BxFU" data-date="Jun 18, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/jsMslDmt9Epo7Psq1JQph6Wukm3.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Spider-Man: Beyond the Spider-Verse</strong><span class="release-date">Jun 18, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Spider-Man: Beyond the Spider-Verse, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="the-take" data-feed-order="18" data-release-date="2027-01-15"
-            data-title="The Take" data-description="The plans of a bank guard, a teller and a master thief collide in a heist built on deception and double-crosses."
-            data-trailer="https://www.youtube.com/watch?v=XR0zx5NUu-I" data-date="Jan 15, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/1ra8PqdnBCdYC2Cq5thIDaXJl2a.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>The Take</strong><span class="release-date">Jan 15, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Take, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="star-wars-starfighter" data-feed-order="19" data-release-date="2027-05-28"
-            data-title="Star Wars: Starfighter" data-description="Pilot Kade Auberon&#x27;s adventures take a new turn when a boy named Rone tracks him down with an urgent message from his mother."
-            data-trailer="https://www.youtube.com/watch?v=-2--8j4JRcI" data-date="May 28, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/rUK3Q0MvGoUHmqh2ARsmyEWJGZZ.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Star Wars: Starfighter</strong><span class="release-date">May 28, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Star Wars: Starfighter, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="the-beekeeper-2" data-feed-order="21" data-release-date="2027-01-15"
-            data-title="The Beekeeper 2" data-description="Former government assassin Adam Clay returns to settle old scores in the sequel starring Jason Statham."
-            data-trailer="https://www.youtube.com/watch?v=5HK3wimDxBI" data-date="Jan 15, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xlutnD8qZkrZmaDVyzIRCJlrUPp.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>The Beekeeper 2</strong><span class="release-date">Jan 15, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Beekeeper 2, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="panic-carefully" data-feed-order="22" data-release-date="2027-04-09"
-            data-title="Panic Carefully" data-description="Investigators pursue a masked criminal whose increasingly deadly attacks win him a growing following."
-            data-trailer="https://www.youtube.com/watch?v=sjLK-uc_axg" data-date="Apr 9, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/lDUakE6o8tIjWfuu7QkqGGZNBi4.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Panic Carefully</strong><span class="release-date">Apr 9, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Panic Carefully, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="children-of-blood-and-bone" data-feed-order="23" data-release-date="2027-01-15"
-            data-title="Children of Blood and Bone" data-description="In the kingdom of Orïsha, Zélie sets out to restore magic to her people after it was taken from them."
-            data-trailer="https://www.youtube.com/watch?v=a20LtkPALYM" data-date="Jan 15, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/2Sh2uCJNwlaMxYqBO0Yu8Yd5DeE.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Children of Blood and Bone</strong><span class="release-date">Jan 15, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Children of Blood and Bone, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="slayground" data-feed-order="24" data-release-date="2027-01-29"
-            data-title="Slayground" data-description="A haunted-house worker becomes a suspect after a killing spree at the Halloween attraction where he works."
-            data-trailer="https://www.youtube.com/watch?v=J1rximt1bEQ" data-date="Jan 29, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/tddu1x7RGU4GVWCsnGIeo7UHYL.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Slayground</strong><span class="release-date">Jan 29, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Slayground, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="varanasi" data-feed-order="25" data-release-date="2027-04-07"
-            data-title="Vāranāsi" data-description="S. S. Rajamouli’s Telugu adventure follows Rudhra on a journey across continents and eras, mixing time travel with Hindu mythology."
-            data-trailer="https://www.youtube.com/watch?v=jDGETw3YAHc" data-date="Apr 7, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/bBl3z0bMqt9piOmLDzgbKR8RECJ.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Vāranāsi</strong><span class="release-date">Apr 7, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Vāranāsi, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="karoshi" data-feed-order="26" data-release-date="2027-02-05"
-            data-title="Karōshi" data-description="After an employee dies, an outsider infiltrates a powerful Manhattan corporation and exposes what lies beneath its polished image."
-            data-trailer="https://www.youtube.com/watch?v=kFaq56Xp_Z8" data-date="Feb 5, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xOwetUoCyca3yYlqZ5rlElgXiTV.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Karōshi</strong><span class="release-date">Feb 5, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Karōshi, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li>
-        <li class="movie" id="spaceballs-the-new-one" data-feed-order="27" data-release-date="2027-04-23"
-            data-title="Spaceballs: The New One" data-description="The sci-fi spoof returns with original cast members Rick Moranis, Daphne Zuniga and Bill Pullman alongside a new generation of characters."
-            data-trailer="https://www.youtube.com/watch?v=ykEF7XkoZUY" data-date="Apr 23, 2027"
-            data-offer="" data-watch="" data-watch-label=""
-            data-google="" data-ics="">
-          <button class="movie-info" type="button" data-action="detail" aria-haspopup="dialog">
-            <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xwwWL9qkjeTuxF3CfFtwY5UStIv.jpg" alt="" loading="lazy" decoding="async"></span>
-            <span><strong>Spaceballs: The New One</strong><span class="release-date">Apr 23, 2027</span></span>
-          </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Spaceballs: The New One, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-          </div>
-        </li></template>
+  <!-- PAGE TEMPLATES -->
   <script>
 "use strict";
 
 const results = document.querySelector("#results");
-const movieList = document.querySelector("#movies");
-const otherReleases = document.querySelector("#other-releases")?.content;
-const theatricalCards = movieList
-  ? [...movieList.children, ...otherReleases.children].sort((first, second) => first.dataset.feedOrder - second.dataset.feedOrder)
-  : [];
+const theaterLists = [...results.querySelectorAll("[data-releases]")];
+const theatricalCards = theaterLists.flatMap(list => [...list.children])
+  .sort((first, second) => first.dataset.feedOrder - second.dataset.feedOrder);
+const savedList = document.querySelector("#saved-movies");
+const savedCardTemplate = document.querySelector("#saved-card")?.content.firstElementChild;
+const savedCatalog = [...(document.querySelector("#saved-catalog")?.content.children ?? [])];
+const availableCalendars = new Set(savedCatalog.map(card => card.dataset.ics).filter(Boolean));
 const searchBar = document.querySelector("#movie-search");
 const searchToggle = document.querySelector("#search-toggle");
 const query = document.querySelector("#query");
 const searchCount = document.querySelector("#search-count");
-const noReleases = document.querySelector("#no-releases");
 const noMatches = document.querySelector("#empty");
 const detailDialog = document.querySelector("#movie-detail");
 const detailActions = document.querySelector("#detail-quick-actions");
 const calendarDialog = document.querySelector("#calendar-dialog");
+const calendarSettings = document.querySelector("#calendar-settings");
 const calendarOptions = [...calendarDialog.querySelectorAll("[data-method]")];
 const calendarKey = "movie-chase.calendar";
 const ratingPrefix = "movie-chase.rating.";
@@ -726,27 +828,41 @@ function localDate() {
 }
 
 function updateReleases(today) {
-  const pageCards = theatricalCards.filter(card => {
+  const groups = { current: [], upcoming: [] };
+  for (const card of theatricalCards) {
     const date = card.dataset.releaseDate;
     const group = date && date <= today ? "current" : "upcoming";
-    return group === movieList.dataset.releases;
-  });
-  if (pageCards.length !== movieList.children.length ||
-      pageCards.some(card => card.parentElement !== movieList)) {
-    movieList.replaceChildren(...pageCards);
+    groups[group].push(card);
+  }
+  for (const list of theaterLists) {
+    const cards = groups[list.dataset.releases];
+    if (cards.length !== list.children.length || cards.some((card, index) => list.children[index] !== card)) {
+      list.replaceChildren(...cards);
+    }
   }
   filterTrailers();
 }
 
+function updateReminder(card, today) {
+  if (card.hasAttribute("data-future-reminder")) {
+    const date = card.dataset.releaseDate;
+    card.querySelector('[data-action="calendar"]').hidden = Boolean(date && date <= today);
+  }
+}
+
 function updatePage() {
   const today = localDate();
-  if (movieList) updateReleases(today);
+  if (theaterLists.length) updateReleases(today);
+  if (savedList) {
+    upgradeLegacyRatings(savedCatalog);
+    updateSavedMovies();
+    return;
+  }
+  upgradeLegacyRatings(results.querySelectorAll(".movie"));
   for (const card of results.querySelectorAll(".movie")) {
     const image = card.querySelector("img");
     if (image?.complete && !image.naturalWidth) image.hidden = true;
-    if (card.hasAttribute("data-future-reminder")) {
-      card.querySelector('[data-action="calendar"]').hidden = card.dataset.releaseDate <= today;
-    }
+    updateReminder(card, today);
     refreshRating(card);
   }
 }
@@ -754,24 +870,147 @@ function updatePage() {
 function filterTrailers() {
   const term = searchText(query.value.trim());
   let count = 0;
-  for (const card of movieList.children) {
+  for (const card of theatricalCards) {
     card.hidden = !searchText(card.dataset.title).includes(term);
     if (!card.hidden) count += 1;
   }
-  movieList.hidden = count === 0;
-  noReleases.hidden = movieList.children.length > 0 || Boolean(term);
+  for (const list of theaterLists) {
+    list.hidden = ![...list.children].some(card => !card.hidden);
+    list.nextElementSibling.hidden = list.children.length > 0;
+    list.closest("section").hidden = Boolean(term && list.hidden);
+  }
   searchCount.hidden = !term;
-  searchCount.textContent = term ? `${count} of ${movieList.children.length} movies` : "";
+  searchCount.textContent = term ? `${count} of ${theatricalCards.length} movies` : "";
   noMatches.hidden = !term || count > 0;
 }
 
-function ratingFor(card) {
-  const score = Number(readSetting(ratingPrefix + card.id));
-  return score === 1 || score === 2 ? score : 0;
+function readRating(id) {
+  let record;
+  try {
+    record = JSON.parse(readSetting(ratingPrefix + id));
+  } catch {
+    return { score: 0 };
+  }
+  if (record === 1 || record === 2) return { score: record };
+  if (record?.score === 1 || record?.score === 2) return record;
+  return { score: 0 };
+}
+
+function movieSnapshot(card) {
+  const { title, description, date, releaseDate, offer, trailer, watch, watchLabel, google, ics } = card.dataset;
+  const poster = card.querySelector(".poster img")?.getAttribute("src") ?? "";
+  return { title, description, date, releaseDate, offer, trailer, watch, watchLabel, poster, google, ics };
+}
+
+function upgradeLegacyRatings(cards) {
+  for (const card of cards) {
+    const { score, movie } = readRating(card.id);
+    if (score && !movie?.title) {
+      writeSetting(ratingPrefix + card.id, JSON.stringify({ score, movie: movieSnapshot(card), savedAt: 0 }));
+    }
+  }
+}
+
+function savedRatings() {
+  const keys = new Set(storageFallback.keys());
+  try {
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (key) keys.add(key);
+    }
+  } catch {
+    // Ratings still work in memory when this browser blocks local storage.
+  }
+  const ratings = [];
+  for (const key of keys) {
+    if (!key.startsWith(ratingPrefix)) continue;
+    const id = key.slice(ratingPrefix.length);
+    const rating = readRating(id);
+    if (rating.score && typeof rating.movie?.title === "string" && rating.movie.title) {
+      ratings.push({ ...rating, id });
+    }
+  }
+  return ratings.sort((first, second) =>
+    (second.savedAt || 0) - (first.savedAt || 0) || first.movie.title.localeCompare(second.movie.title));
+}
+
+function savedWebURL(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && !url.username && !url.password) return url.href;
+  } catch {
+    // A saved movie may have no URL for this action.
+  }
+  return "";
+}
+
+function makeSavedCard({ id, movie, savedAt }) {
+  const card = savedCardTemplate.cloneNode(true);
+  card.id = id;
+  card.dataset.savedAt = savedAt || 0;
+  for (const field of ["title", "description", "date", "releaseDate", "offer", "watchLabel"]) {
+    card.dataset[field] = typeof movie[field] === "string" ? movie[field] : "";
+  }
+  for (const field of ["trailer", "watch", "google"]) {
+    card.dataset[field] = savedWebURL(movie[field]);
+  }
+  card.querySelector(".movie-info strong").textContent = card.dataset.title;
+  card.querySelector(".movie-card-date").textContent = card.dataset.date;
+  const offer = card.querySelector(".movie-card-offer");
+  offer.textContent = card.dataset.offer;
+  offer.hidden = !card.dataset.offer;
+  const poster = savedWebURL(movie.poster);
+  if (poster) {
+    const image = document.createElement("img");
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.src = poster;
+    card.querySelector(".poster").append(image);
+  }
+  const calendar = card.querySelector('[data-action="calendar"]');
+  if (availableCalendars.has(movie.ics) && card.dataset.releaseDate && card.dataset.google) {
+    card.dataset.ics = movie.ics;
+    card.setAttribute("data-future-reminder", "");
+    calendar.disabled = false;
+    calendar.setAttribute("aria-label", `Add ${card.dataset.title} to calendar`);
+  } else {
+    card.removeAttribute("data-future-reminder");
+    calendar.remove();
+  }
+  card.querySelector('[data-action="remove"]').setAttribute("aria-label", `Remove ${card.dataset.title} from Saved`);
+  return card;
+}
+
+function updateSavedMovies() {
+  const existing = new Map([...savedList.children].map(card => [card.id, card]));
+  const cards = savedRatings().map(rating => {
+    const card = existing.get(rating.id);
+    return card?.dataset.savedAt === String(rating.savedAt || 0) ? card : makeSavedCard(rating);
+  });
+  const removedDetail = detailDialog.open && !cards.includes(detailCard);
+  const focusedCard = document.activeElement?.closest(".movie");
+  if (removedDetail) detailDialog.close();
+  if (cards.length !== existing.size || cards.some((card, index) => card !== savedList.children[index])) {
+    savedList.replaceChildren(...cards);
+  }
+  const today = localDate();
+  for (const card of cards) {
+    updateReminder(card, today);
+    refreshRating(card);
+  }
+  savedList.hidden = cards.length === 0;
+  document.querySelector("#no-saved-movies").hidden = cards.length > 0;
+  calendarSettings.hidden = !cards.some(card =>
+    card.hasAttribute("data-future-reminder") && card.dataset.releaseDate > today);
+  if (removedDetail || (focusedCard && !cards.includes(focusedCard))) {
+    const next = savedList.querySelector('[data-action="rate"]') || document.querySelector("#release-title");
+    next.focus();
+  }
 }
 
 function refreshRating(card) {
-  const score = ratingFor(card);
+  const { score } = readRating(card.id);
   const buttons = [card.querySelector('[data-action="rate"]')];
   if (detailCard === card && detailDialog.open) {
     buttons.push(detailActions.querySelector('[data-action="rate"]'));
@@ -784,11 +1023,23 @@ function refreshRating(card) {
 }
 
 function cycleRating(card) {
-  const next = (ratingFor(card) + 1) % 3;
-  if (!writeSetting(ratingPrefix + card.id, String(next))) {
+  const rating = readRating(card.id);
+  setRating(card, (rating.score + 1) % 3, rating);
+}
+
+function setRating(card, next, previous) {
+  const value = next ? JSON.stringify({
+    score: next,
+    movie: previous.movie?.title ? previous.movie : movieSnapshot(card),
+    savedAt: previous.savedAt ?? Date.now()
+  }) : "0";
+  const stored = writeSetting(ratingPrefix + card.id, value);
+  if (!stored) {
     announce("This browser can remember ratings for this visit.");
   }
-  refreshRating(card);
+  if (savedList) updateSavedMovies();
+  else refreshRating(card);
+  return stored;
 }
 
 function showMovie(card) {
@@ -806,9 +1057,7 @@ function showMovie(card) {
     if (url) link.href = url;
     else link.removeAttribute("href");
   }
-  if (card.hasAttribute("data-future-reminder")) {
-    card.querySelector('[data-action="calendar"]').hidden = card.dataset.releaseDate <= localDate();
-  }
+  updateReminder(card, localDate());
   detailActions.replaceChildren(...card.querySelector(".movie-actions").cloneNode(true).children);
   detailDialog.showModal();
 }
@@ -850,6 +1099,9 @@ function movieAction(event, card) {
   if (!button || !card || button.disabled) return;
   if (button.dataset.action === "detail") showMovie(card);
   if (button.dataset.action === "rate") cycleRating(card);
+  if (button.dataset.action === "remove" && savedList && setRating(card, 0)) {
+    announce(`${card.dataset.title} removed from Saved.`);
+  }
   if (button.dataset.action === "calendar" && card.dataset.ics &&
       (!card.hasAttribute("data-future-reminder") || card.dataset.releaseDate > localDate())) {
     const method = calendarMethod();
@@ -874,7 +1126,7 @@ results.addEventListener("error", event => {
   if (event.target instanceof HTMLImageElement) event.target.hidden = true;
 }, true);
 detailActions.addEventListener("click", event => movieAction(event, detailCard));
-document.querySelector("#calendar-settings").addEventListener("click", () => chooseCalendar(null));
+calendarSettings.addEventListener("click", () => chooseCalendar(null));
 document.querySelectorAll("[data-close]").forEach(button => {
   button.addEventListener("click", () => button.closest("dialog").close());
 });
@@ -890,7 +1142,8 @@ calendarDialog.addEventListener("click", event => {
 });
 window.addEventListener("storage", event => {
   if (event.key === null || event.key.startsWith(ratingPrefix)) {
-    for (const card of results.querySelectorAll(".movie")) refreshRating(card);
+    if (savedList) updateSavedMovies();
+    else for (const card of results.querySelectorAll(".movie")) refreshRating(card);
   }
 });
 window.addEventListener("pageshow", event => {
