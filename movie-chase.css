@@ -27,7 +27,7 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .masthead-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .masthead h1 { display: flex; align-items: center; gap: .34em; font-size: clamp(1.72rem, 5.3vw, 3.35rem); font-weight: 750; letter-spacing: -.055em; line-height: 1; }
 .masthead h1 svg { width: .86em; height: .86em; color: var(--accent); }
-.toolbar, .movie-actions, .detail-actions, #detail-quick-actions { display: flex; gap: 6px; }
+.toolbar, .detail-actions { display: flex; gap: 6px; }
 .toolbar { flex: none; }
 .toolbar button { padding: 0; }
 #search-toggle span { font-size: 1.45rem; line-height: 1; }
@@ -102,22 +102,13 @@ dialog::backdrop { background: #080706b8; }
 @media (min-width: 760px) {
   .movies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 530px), (min-width: 760px) and (max-width: 880px) {
-  .movie-actions .calendar-label { display: none; }
-}
 @media (max-width: 530px) {
   .movie { padding: 6px; }
   .movie-info { grid-template-columns: 40px minmax(0, 1fr); gap: 7px; }
-  .movie-actions { gap: 4px; }
-  .movie-actions .button { padding: 0 6px; }
+  .movie > [data-action="rate"] { padding: 0 6px; }
   #calendar-dialog { margin-bottom: max(12px, env(safe-area-inset-bottom)); }
 }
 @media (max-width: 380px) {
   .release-nav { gap: 3px; }
   .release-nav a { font-size: .875rem; }
-  #saved-movies .movie-actions:has([data-action="calendar"]:not([hidden])) {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-  }
-  #saved-movies .movie-actions [data-action="remove"] { grid-column: 1 / -1; }
 }

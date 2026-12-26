@@ -36,7 +36,7 @@ svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-widt
 .masthead-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .masthead h1 { display: flex; align-items: center; gap: .34em; font-size: clamp(1.72rem, 5.3vw, 3.35rem); font-weight: 750; letter-spacing: -.055em; line-height: 1; }
 .masthead h1 svg { width: .86em; height: .86em; color: var(--accent); }
-.toolbar, .movie-actions, .detail-actions, #detail-quick-actions { display: flex; gap: 6px; }
+.toolbar, .detail-actions { display: flex; gap: 6px; }
 .toolbar { flex: none; }
 .toolbar button { padding: 0; }
 #search-toggle span { font-size: 1.45rem; line-height: 1; }
@@ -111,24 +111,15 @@ dialog::backdrop { background: #080706b8; }
 @media (min-width: 760px) {
   .movies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 530px), (min-width: 760px) and (max-width: 880px) {
-  .movie-actions .calendar-label { display: none; }
-}
 @media (max-width: 530px) {
   .movie { padding: 6px; }
   .movie-info { grid-template-columns: 40px minmax(0, 1fr); gap: 7px; }
-  .movie-actions { gap: 4px; }
-  .movie-actions .button { padding: 0 6px; }
+  .movie > [data-action="rate"] { padding: 0 6px; }
   #calendar-dialog { margin-bottom: max(12px, env(safe-area-inset-bottom)); }
 }
 @media (max-width: 380px) {
   .release-nav { gap: 3px; }
   .release-nav a { font-size: .875rem; }
-  #saved-movies .movie-actions:has([data-action="calendar"]:not([hidden])) {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-  }
-  #saved-movies .movie-actions [data-action="remove"] { grid-column: 1 / -1; }
 }
 </style>
 </head>
@@ -193,14 +184,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/jzPwsojjFStf5lR5Nm07w2hH56G.jpg" alt="" loading="eager" decoding="async"></span>
             <span><strong>Avengers: Doomsday</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 18, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Avengers: Doomsday, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Avengers: Doomsday to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Avengers: Doomsday, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="dune-part-three" data-feed-order="1" data-release-date="2026-12-18" data-future-reminder
             data-title="Dune: Part Three" data-description="Now an emperor, Paul Atreides faces the consequences of his rise as former allies and new enemies challenge his rule."
@@ -211,14 +197,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg" alt="" loading="eager" decoding="async"></span>
             <span><strong>Dune: Part Three</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 18, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Dune: Part Three, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Dune: Part Three to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Dune: Part Three, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="the-angry-birds-movie-3" data-feed-order="2" data-release-date="2026-12-23" data-future-reminder
             data-title="The Angry Birds Movie 3" data-description="Red faces his biggest challenge yet when he has to figure out fatherhood while trying to save the world."
@@ -229,14 +210,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xyml31x5gu23tOMIFJ43XO4aTD6.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>The Angry Birds Movie 3</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 23, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Angry Birds Movie 3, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add The Angry Birds Movie 3 to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Angry Birds Movie 3, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="the-hunger-games-sunrise-on-the-reaping" data-feed-order="3" data-release-date="2026-11-20" data-future-reminder
             data-title="The Hunger Games: Sunrise on the Reaping" data-description="A teenage Haymitch Abernathy enters the Second Quarter Quell and forms an unexpected alliance with another District 12 tribute."
@@ -247,14 +223,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/5ffVOGY3x3Sn3jovzvycJeizpks.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>The Hunger Games: Sunrise on the Reaping</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Nov 20, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Hunger Games: Sunrise on the Reaping, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add The Hunger Games: Sunrise on the Reaping to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Hunger Games: Sunrise on the Reaping, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="ebenezer" data-feed-order="4" data-release-date="2026-11-13" data-future-reminder
             data-title="Ebenezer" data-description="In Ti West’s take on A Christmas Carol, three ghostly visitors give Ebenezer Scrooge a chance to reckon with the life he has led."
@@ -265,14 +236,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/dW6CyAIlQTsvdJ3bLrCxY2SSchn.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Ebenezer</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Nov 13, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Ebenezer, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Ebenezer to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Ebenezer, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="hexed" data-feed-order="5" data-release-date="2026-11-25" data-future-reminder
             data-title="Hexed" data-description="Teenager Billie discovers she has magical powers and travels with her mother to a realm of witches, where they uncover a family secret."
@@ -283,14 +249,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Hexed</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Nov 25, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Hexed, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Hexed to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Hexed, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="focker-in-law" data-feed-order="6" data-release-date="2026-11-25" data-future-reminder
             data-title="Focker In-Law" data-description="Greg Focker finds himself on the other side of the family introduction when his son brings home a future spouse."
@@ -301,14 +262,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Focker In-Law</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Nov 25, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Focker In-Law, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Focker In-Law to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Focker In-Law, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="zero-a-d-the-birth-of-christ" data-feed-order="7" data-release-date="2026-12-11" data-future-reminder
             data-title="Zero A.D.: The Birth of Christ" data-description="Mary fights to protect her newborn son as King Herod tries to stamp out a prophecy that threatens his reign."
@@ -319,14 +275,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/dUeEofJFpp04OjRr2hatZGCFrlR.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Zero A.D.: The Birth of Christ</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 11, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Zero A.D.: The Birth of Christ, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Zero A.D.: The Birth of Christ to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Zero A.D.: The Birth of Christ, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="jumanji-open-world" data-feed-order="9" data-release-date="2026-12-25" data-future-reminder
             data-title="Jumanji: Open World" data-description="The Jumanji players reunite when the game breaks out of its console and sends its dangers into their world."
@@ -337,14 +288,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/qGFuvcXqQdXS5ZNblDlVTOmK6mq.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Jumanji: Open World</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 25, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Jumanji: Open World, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Jumanji: Open World to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Jumanji: Open World, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="mr-irrelevant" data-feed-order="11" data-release-date="2026-12-25" data-future-reminder
             data-title="Mr. Irrelevant" data-description="John Tuggle, the last pick in the 1983 NFL Draft, fights to earn a place with the New York Giants in this true-story sports drama."
@@ -355,14 +301,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/v9xESDLVKXw9CqzbzA7MNWs1ROT.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Mr. Irrelevant</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 25, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Mr. Irrelevant, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Mr. Irrelevant to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Mr. Irrelevant, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="werwulf" data-feed-order="17" data-release-date="2026-12-25" data-future-reminder
             data-title="Werwulf" data-description="In medieval England, a man cursed to become a werewolf with each full moon faces a hunt that threatens the people closest to him."
@@ -373,14 +314,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/imnkSt4PSQpxIuyiRpJCiLk3SZz.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Werwulf</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 25, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Werwulf, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Werwulf to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Werwulf, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="artificial" data-feed-order="20" data-release-date="2026-12-25" data-future-reminder
             data-title="Artificial" data-description="As OpenAI’s influence grows, Sam Altman and Ilya Sutskever find themselves on opposite sides of a boardroom fight over the company’s future."
@@ -391,14 +327,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Artificial</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 25, 2026</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Artificial, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Artificial to calendar" hidden>
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Artificial, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
   </ol>
   <p class="empty" hidden>No current releases in this snapshot.</p>
@@ -415,14 +346,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/po4sBLwLy5gFmJaVWumsOf3KU5a.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>The Exorcist: Martyrs</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Mar 12, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Exorcist: Martyrs, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add The Exorcist: Martyrs to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Exorcist: Martyrs, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="the-lord-of-the-rings-the-hunt-for-gollum" data-feed-order="10" data-release-date="2027-12-17" data-future-reminder
             data-title="The Lord of the Rings: The Hunt for Gollum" data-description="Aragorn and Gandalf seek Gollum as they piece together what he knows about the One Ring."
@@ -433,14 +359,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xXZdyOcQtCmivHyAY5OOdxDoWAs.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>The Lord of the Rings: The Hunt for Gollum</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Dec 17, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Lord of the Rings: The Hunt for Gollum, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add The Lord of the Rings: The Hunt for Gollum to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Lord of the Rings: The Hunt for Gollum, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="sonic-the-hedgehog-4" data-feed-order="12" data-release-date="2027-03-19" data-future-reminder
             data-title="Sonic the Hedgehog 4" data-description="When Amy warns that Dr. Robotnik is back, Sonic and his friends race through time to stop him and Metal Sonic."
@@ -451,14 +372,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/fszzCq8FHAw0Z5aTu9EuRtcpDuP.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Sonic the Hedgehog 4</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Mar 19, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Sonic the Hedgehog 4, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Sonic the Hedgehog 4 to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Sonic the Hedgehog 4, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="godzilla-x-kong-supernova" data-feed-order="13" data-release-date="2027-03-26" data-future-reminder
             data-title="Godzilla x Kong: Supernova" data-description="Crystalline meteors bring a new threat to Earth, drawing a rookie Monarch employee, Godzilla and Kong into a fight with cosmic stakes."
@@ -469,14 +385,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/te3tfcwTadbDU3sCo72fBbOgbtH.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Godzilla x Kong: Supernova</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Mar 26, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Godzilla x Kong: Supernova, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Godzilla x Kong: Supernova to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Godzilla x Kong: Supernova, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="how-to-train-your-dragon-2" data-feed-order="14" data-release-date="2027-05-21" data-future-reminder
             data-title="How to Train Your Dragon 2" data-description="Hiccup and Toothless discover a hidden dragon sanctuary and meet Valka, Hiccup&#x27;s long-lost mother, as a conqueror threatens Berk."
@@ -487,14 +398,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/cCWu39xB8P5SFRCaCxgkzmxy9jE.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>How to Train Your Dragon 2</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">May 21, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for How to Train Your Dragon 2, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add How to Train Your Dragon 2 to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for How to Train Your Dragon 2, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="narnia-the-magician-s-nephew" data-feed-order="15" data-release-date="2027-02-12" data-future-reminder
             data-title="Narnia: The Magician&#x27;s Nephew" data-description="Digory and Polly discover a way to travel between worlds and witness the creation of Narnia."
@@ -505,14 +411,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/DuNa7LRXtUKaokpMUYTQX77lE7.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Narnia: The Magician&#x27;s Nephew</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Feb 12, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Narnia: The Magician&#x27;s Nephew, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Narnia: The Magician&#x27;s Nephew to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Narnia: The Magician&#x27;s Nephew, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="spider-man-beyond-the-spider-verse" data-feed-order="16" data-release-date="2027-06-18" data-future-reminder
             data-title="Spider-Man: Beyond the Spider-Verse" data-description="Hunted by the Spider Society, Miles Morales is stranded in a universe where another version of himself became the Prowler."
@@ -523,14 +424,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/jsMslDmt9Epo7Psq1JQph6Wukm3.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Spider-Man: Beyond the Spider-Verse</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Jun 18, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Spider-Man: Beyond the Spider-Verse, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Spider-Man: Beyond the Spider-Verse to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Spider-Man: Beyond the Spider-Verse, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="the-take" data-feed-order="18" data-release-date="2027-01-15" data-future-reminder
             data-title="The Take" data-description="The plans of a bank guard, a teller and a master thief collide in a heist built on deception and double-crosses."
@@ -541,14 +437,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/1ra8PqdnBCdYC2Cq5thIDaXJl2a.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>The Take</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Jan 15, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Take, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add The Take to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Take, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="star-wars-starfighter" data-feed-order="19" data-release-date="2027-05-28" data-future-reminder
             data-title="Star Wars: Starfighter" data-description="Pilot Kade Auberon&#x27;s adventures take a new turn when a boy named Rone tracks him down with an urgent message from his mother."
@@ -559,14 +450,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/rUK3Q0MvGoUHmqh2ARsmyEWJGZZ.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Star Wars: Starfighter</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">May 28, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Star Wars: Starfighter, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Star Wars: Starfighter to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Star Wars: Starfighter, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="the-beekeeper-2" data-feed-order="21" data-release-date="2027-01-15" data-future-reminder
             data-title="The Beekeeper 2" data-description="Former government assassin Adam Clay returns to settle old scores in the sequel starring Jason Statham."
@@ -577,14 +463,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xlutnD8qZkrZmaDVyzIRCJlrUPp.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>The Beekeeper 2</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Jan 15, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Beekeeper 2, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add The Beekeeper 2 to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for The Beekeeper 2, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="panic-carefully" data-feed-order="22" data-release-date="2027-04-09" data-future-reminder
             data-title="Panic Carefully" data-description="Investigators pursue a masked criminal whose increasingly deadly attacks win him a growing following."
@@ -595,14 +476,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/lDUakE6o8tIjWfuu7QkqGGZNBi4.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Panic Carefully</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Apr 9, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Panic Carefully, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Panic Carefully to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Panic Carefully, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="children-of-blood-and-bone" data-feed-order="23" data-release-date="2027-01-15" data-future-reminder
             data-title="Children of Blood and Bone" data-description="In the kingdom of Orïsha, Zélie sets out to restore magic to her people after it was taken from them."
@@ -613,14 +489,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/2Sh2uCJNwlaMxYqBO0Yu8Yd5DeE.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Children of Blood and Bone</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Jan 15, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Children of Blood and Bone, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Children of Blood and Bone to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Children of Blood and Bone, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="slayground" data-feed-order="24" data-release-date="2027-01-29" data-future-reminder
             data-title="Slayground" data-description="A haunted-house worker becomes a suspect after a killing spree at the Halloween attraction where he works."
@@ -631,14 +502,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/tddu1x7RGU4GVWCsnGIeo7UHYL.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Slayground</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Jan 29, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Slayground, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Slayground to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Slayground, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="varanasi" data-feed-order="25" data-release-date="2027-04-07" data-future-reminder
             data-title="Vāranāsi" data-description="S. S. Rajamouli’s Telugu adventure follows Rudhra on a journey across continents and eras, mixing time travel with Hindu mythology."
@@ -649,14 +515,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/bBl3z0bMqt9piOmLDzgbKR8RECJ.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Vāranāsi</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Apr 7, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Vāranāsi, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Vāranāsi to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Vāranāsi, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="karoshi" data-feed-order="26" data-release-date="2027-02-05" data-future-reminder
             data-title="Karōshi" data-description="After an employee dies, an outsider infiltrates a powerful Manhattan corporation and exposes what lies beneath its polished image."
@@ -667,14 +528,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xOwetUoCyca3yYlqZ5rlElgXiTV.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Karōshi</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Feb 5, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Karōshi, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Karōshi to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Karōshi, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
         <li class="movie" id="spaceballs-the-new-one" data-feed-order="27" data-release-date="2027-04-23" data-future-reminder
             data-title="Spaceballs: The New One" data-description="The sci-fi spoof returns with original cast members Rick Moranis, Daphne Zuniga and Bill Pullman alongside a new generation of characters."
@@ -685,14 +541,9 @@ dialog::backdrop { background: #080706b8; }
             <span class="poster" aria-hidden="true"><svg aria-hidden="true"><use href="#film"/></svg><img src="https://image.tmdb.org/t/p/w154/xwwWL9qkjeTuxF3CfFtwY5UStIv.jpg" alt="" loading="lazy" decoding="async"></span>
             <span><strong>Spaceballs: The New One</strong><span class="release-date movie-card-offer" hidden></span><span class="release-date movie-card-date">Apr 23, 2027</span></span>
           </button>
-          <div class="movie-actions">
-            <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Spaceballs: The New One, 0 out of 2">
-              <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
-            </button>
-            <button class="button" type="button" data-action="calendar" aria-label="Add Spaceballs: The New One to calendar">
-              <svg aria-hidden="true"><use href="#calendar"/></svg><span class="calendar-label">Calendar</span>
-            </button>
-          </div>
+          <button class="button" type="button" data-action="rate" aria-label="Thumbs up for Spaceballs: The New One, 0 out of 2">
+            <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+          </button>
         </li>
   </ol>
   <p class="empty" hidden>No upcoming releases in this snapshot.</p>
@@ -703,7 +554,6 @@ dialog::backdrop { background: #080706b8; }
 
     <footer>
       <p>U.S. release dates · Snapshot from <time datetime="2026-12-23">Dec 23, 2026</time>.</p>
-      <a href="credits.html">Credits</a>
     </footer>
     <p class="notice" id="notice" role="status"></p>
     <noscript><p>Turn on JavaScript to search and use movie actions.</p></noscript>
@@ -721,7 +571,13 @@ dialog::backdrop { background: #080706b8; }
       <div class="detail-actions">
         <a class="button" id="trailer-link" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#play"/></svg> Watch trailer</a>
         <a class="button" id="watch-link" target="_blank" rel="noopener noreferrer" hidden></a>
-        <span id="detail-quick-actions"></span>
+        <button class="button" type="button" data-action="rate" aria-label="Thumbs up">
+          <svg aria-hidden="true"><use href="#thumb"/></svg><span class="rating-count">0</span>
+        </button>
+        <button class="button" type="button" data-action="calendar" hidden>
+          <svg aria-hidden="true"><use href="#calendar"/></svg>Add to calendar
+        </button>
+        <button class="button" type="button" data-action="remove" hidden>Remove</button>
       </div>
     </div>
   </dialog>
@@ -764,7 +620,10 @@ const query = document.querySelector("#query");
 const searchCount = document.querySelector("#search-count");
 const noMatches = document.querySelector("#empty");
 const detailDialog = document.querySelector("#movie-detail");
-const detailActions = document.querySelector("#detail-quick-actions");
+const detailActions = detailDialog.querySelector(".detail-actions");
+const detailRate = detailActions.querySelector('[data-action="rate"]');
+const detailCalendar = detailActions.querySelector('[data-action="calendar"]');
+const detailRemove = detailActions.querySelector('[data-action="remove"]');
 const calendarDialog = document.querySelector("#calendar-dialog");
 const calendarSettings = document.querySelector("#calendar-settings");
 const calendarOptions = [...calendarDialog.querySelectorAll("[data-method]")];
@@ -843,16 +702,19 @@ function updateReleases(today) {
   filterTrailers();
 }
 
-function updateReminder(card, today) {
-  if (card.hasAttribute("data-future-reminder")) {
-    const date = card.dataset.releaseDate;
-    card.querySelector('[data-action="calendar"]').hidden = Boolean(date && date <= today);
-  }
+function updateDetailCalendar(card, today) {
+  const { releaseDate, ics, title } = card.dataset;
+  detailCalendar.hidden = !card.hasAttribute("data-future-reminder") || Boolean(releaseDate && releaseDate <= today);
+  detailCalendar.disabled = !ics;
+  detailCalendar.setAttribute("aria-label", ics
+    ? `Add ${title} to calendar`
+    : `Calendar unavailable for ${title}. Release date TBA.`);
 }
 
 function updatePage() {
   const today = localDate();
   if (theaterLists.length) updateReleases(today);
+  if (detailDialog.open) updateDetailCalendar(detailCard, today);
   if (savedList) {
     upgradeLegacyRatings(savedCatalog);
     updateSavedMovies();
@@ -862,7 +724,6 @@ function updatePage() {
   for (const card of results.querySelectorAll(".movie")) {
     const image = card.querySelector("img");
     if (image?.complete && !image.naturalWidth) image.hidden = true;
-    updateReminder(card, today);
     refreshRating(card);
   }
 }
@@ -968,17 +829,10 @@ function makeSavedCard({ id, movie, savedAt }) {
     image.src = poster;
     card.querySelector(".poster").append(image);
   }
-  const calendar = card.querySelector('[data-action="calendar"]');
   if (availableCalendars.has(movie.ics) && card.dataset.releaseDate && card.dataset.google) {
     card.dataset.ics = movie.ics;
     card.setAttribute("data-future-reminder", "");
-    calendar.disabled = false;
-    calendar.setAttribute("aria-label", `Add ${card.dataset.title} to calendar`);
-  } else {
-    card.removeAttribute("data-future-reminder");
-    calendar.remove();
   }
-  card.querySelector('[data-action="remove"]').setAttribute("aria-label", `Remove ${card.dataset.title} from Saved`);
   return card;
 }
 
@@ -995,10 +849,7 @@ function updateSavedMovies() {
     savedList.replaceChildren(...cards);
   }
   const today = localDate();
-  for (const card of cards) {
-    updateReminder(card, today);
-    refreshRating(card);
-  }
+  for (const card of cards) refreshRating(card);
   savedList.hidden = cards.length === 0;
   document.querySelector("#no-saved-movies").hidden = cards.length > 0;
   calendarSettings.hidden = !cards.some(card =>
@@ -1011,19 +862,25 @@ function updateSavedMovies() {
 
 function refreshRating(card) {
   const { score } = readRating(card.id);
-  const buttons = [card.querySelector('[data-action="rate"]')];
-  if (detailCard === card && detailDialog.open) {
-    buttons.push(detailActions.querySelector('[data-action="rate"]'));
-  }
+  const cardRate = card.querySelector('[data-action="rate"]');
+  const buttons = detailCard === card && detailDialog.open ? [cardRate, detailRate] : [cardRate];
+  const opensDetails = Boolean(savedList && score === 2);
+  if (opensDetails) cardRate.setAttribute("aria-haspopup", "dialog");
+  else cardRate.removeAttribute("aria-haspopup");
   for (const button of buttons) {
     button.querySelector(".rating-count").textContent = score;
     button.classList.toggle("rated", score > 0);
-    button.setAttribute("aria-label", `Thumbs up for ${card.dataset.title}, ${score} out of 2`);
+    const hint = button === cardRate && opensDetails ? ". Opens movie details." : "";
+    button.setAttribute("aria-label", `Thumbs up for ${card.dataset.title}, ${score} out of 2${hint}`);
   }
 }
 
-function cycleRating(card) {
+function cycleRating(card, fromCard) {
   const rating = readRating(card.id);
+  if (fromCard && savedList && rating.score === 2) {
+    showMovie(card);
+    return;
+  }
   setRating(card, (rating.score + 1) % 3, rating);
 }
 
@@ -1057,9 +914,11 @@ function showMovie(card) {
     if (url) link.href = url;
     else link.removeAttribute("href");
   }
-  updateReminder(card, localDate());
-  detailActions.replaceChildren(...card.querySelector(".movie-actions").cloneNode(true).children);
+  updateDetailCalendar(card, localDate());
+  detailRemove.hidden = !savedList;
+  detailRemove.setAttribute("aria-label", `Remove ${card.dataset.title} from Saved`);
   detailDialog.showModal();
+  refreshRating(card);
 }
 
 function calendarMethod() {
@@ -1098,7 +957,7 @@ function movieAction(event, card) {
   const button = event.target.closest("[data-action]");
   if (!button || !card || button.disabled) return;
   if (button.dataset.action === "detail") showMovie(card);
-  if (button.dataset.action === "rate") cycleRating(card);
+  if (button.dataset.action === "rate") cycleRating(card, event.currentTarget === results);
   if (button.dataset.action === "remove" && savedList && setRating(card, 0)) {
     announce(`${card.dataset.title} removed from Saved.`);
   }
